@@ -15,6 +15,19 @@
   <meta name="twitter:description" content="Personal Education Daily by Anagkazo Media.">
   <link rel="canonical" href="https://ped-talkpodcast.github.io/">
   <link rel="manifest" href="./app/manifest.json">
+  <script>
+    // An installed PED-Talk window must open the app, never the marketing website
+    // (older desktop installs were registered against the website's start page).
+    (function () {
+      var installed = ["standalone", "window-controls-overlay", "minimal-ui"].some(function (mode) {
+        return window.matchMedia("(display-mode: " + mode + ")").matches;
+      }) || window.navigator.standalone === true;
+      var onWebsiteHome = /^\/(index\.html)?$/.test(location.pathname);
+      if (installed && onWebsiteHome && new URLSearchParams(location.search).get("site") !== "1") {
+        location.replace("./app/" + location.hash);
+      }
+    })();
+  </script>
   <link rel="icon" href="./icons/ped-talk-icon.svg" type="image/svg+xml">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -509,7 +522,7 @@
         installButton.disabled = false;
         installButton.textContent = "Install App";
       }
-      if (installMessage) installMessage.textContent = "PED-Talk is ready to add to your phone.";
+      if (installMessage) installMessage.textContent = "PED-Talk is ready to install on this device.";
     });
     installButton?.addEventListener("click", async () => {
       if (isStandalone()) {
