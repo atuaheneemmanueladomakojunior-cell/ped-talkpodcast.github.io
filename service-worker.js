@@ -1,4 +1,6 @@
-const CACHE_NAME = "ped-talk-v96";
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+
+const CACHE_NAME = "ped-talk-v97";
 const OFFLINE_AUDIO_CACHE = "ped-talk-offline-audio-v1";
 const BASE = new URL("./", self.registration.scope).pathname;
 const NOTIFICATION_SETTINGS_CACHE = "ped-talk-notification-settings-v1";
@@ -156,13 +158,15 @@ self.addEventListener("push", event => {
     let payload = {};
     try { payload = event.data ? event.data.json() : {}; }
     catch { payload = { body: event.data ? event.data.text() : "" }; }
+    // OneSignal pushes are displayed by the OneSignal worker script; showing them here too would duplicate them.
+    if (payload.custom) return;
     const title = payload.title || "PED-Talk";
     const options = {
       body: payload.body || "There’s something new waiting for you.",
       icon: new URL("icons/ped-talk-icon-192.png", self.registration.scope).href,
       badge: new URL("icons/ped-talk-icon-192.png", self.registration.scope).href,
       tag: payload.tag || "ped-talk-update",
-      data: { url: payload.url || new URL("app/", self.registration.scope).href },
+      data: { pedtalk: true, url: payload.url || new URL("app/", self.registration.scope).href },
       renotify: true,
       silent: settings.soundEnabled === false
     };
@@ -170,6 +174,7 @@ self.addEventListener("push", event => {
   })());
 });
 self.addEventListener("notificationclick", event => {
+  if (!event.notification.data?.pedtalk) return;
   event.notification.close();
   const target = new URL(event.notification.data?.url || "app/", self.registration.scope).href;
   event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {

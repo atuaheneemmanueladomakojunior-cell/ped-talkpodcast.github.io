@@ -1580,6 +1580,7 @@ appNotificationButton?.addEventListener('click',async()=>{
    safeStorageSet(APP_NOTIFICATIONS_KEY,'off');
    syncNotificationButton();
    await persistNotificationPreference(false);
+   window.OneSignalDeferred?.push(OneSignal=>OneSignal.User.PushSubscription.optOut());
    try{
     const registration=await navigator.serviceWorker?.getRegistration?.();
     const existing=await registration?.getNotifications?.();
@@ -1593,6 +1594,7 @@ appNotificationButton?.addEventListener('click',async()=>{
   safeStorageSet(APP_NOTIFICATIONS_KEY,'on');
   syncNotificationButton();
   await persistNotificationPreference(true);
+  window.OneSignalDeferred?.push(OneSignal=>OneSignal.User.PushSubscription.optIn());
   const registration=await navigator.serviceWorker?.ready;
   if(registration?.showNotification){
    await registration.showNotification('PED-Talk notifications are on', {
@@ -1601,7 +1603,7 @@ appNotificationButton?.addEventListener('click',async()=>{
     badge:'../icons/ped-talk-icon-192.png',
     tag:'ped-talk-notifications-enabled',
     silent:safeStorageGet('pedtalk-notification-sound')==='off',
-    data:{url:PED_TALK_PUBLIC_URL}
+    data:{pedtalk:true,url:PED_TALK_PUBLIC_URL}
    });
   }else if(document.visibilityState==='visible'){
    new Notification('PED-Talk notifications are on',{body:'Notifications are enabled on this device.'});

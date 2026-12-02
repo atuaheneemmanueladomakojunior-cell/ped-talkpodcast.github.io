@@ -77,6 +77,19 @@
 </script>
 <style id="pedtalk-original-three-nav">body nav.bottom-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}body nav.bottom-nav>button{min-width:0!important;width:100%!important}</style>
 <link rel="stylesheet" href="./player-final.css?v=11">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function (OneSignal) {
+  await OneSignal.init({
+    appId: "146221f5-ec50-4574-b973-95525b9bd2d4",
+    safari_web_id: "web.onesignal.auto.571cab93-0309-4674-850d-02fe7b657956",
+    serviceWorkerPath: "/service-worker.js",
+    serviceWorkerParam: { scope: "/" },
+    notifyButton: { enable: false }
+  });
+});
+</script>
 </head>
 <body>
 <header class="topbar" id="appTopbar"><div class="topbar-identity"><button class="pedtalk-profile-trigger" id="pedtalkProfileTrigger" type="button" aria-label="Open your listener profile" title="Your listener profile"><span class="pedtalk-profile-avatar"><span id="pedtalkProfileInitial">P</span><span id="user-streak-badge" role="img" aria-label="Keep the Spark personal streak badge" title="Keep the Spark"><img src="./assets/user-streak-flame.jpg" alt="" draggable="false"></span></span><span class="pedtalk-profile-copy"><span id="pedtalkProfileName">Listener</span><small>KEEP THE SPARK</small></span></button><a class="brand" href="./"><img src="../icons/ped-talk-icon.svg" alt=""> <span>PED-TALK<small>ANAGKAZO MEDIA</small></span></a></div><div class="topbar-actions"><span class="live-dot">A brighter day</span><div class="settings-orbit" id="settingsOrbit"><button class="app-utility-button app-share-button" id="appShareButton" type="button" aria-label="Share PED-Talk with a friend" title="Share PED-Talk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></button><button class="app-utility-button app-notification-button" id="appNotificationButton" type="button" aria-label="Turn on notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i class="notification-indicator" aria-hidden="true"></i></button><button id="appSettingsButton" class="app-settings-header-button" type="button" aria-label="Open quick settings" aria-expanded="false" title="Quick settings"><svg class="quick-settings-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><path d="M13 4v6M7 14v6"/></svg></button><button class="settings-orbit-theme" id="settingsThemeButton" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"/></svg></button></div><button class="app-install-button" id="appInstallButton" type="button">Install</button></div></header><aside class="install-guide" id="installGuide" hidden><div><strong>Take PED-Talk with you.</strong><p id="installStatus" role="status" aria-live="polite">Tap Install to add the PED-Talk app to your phone.</p></div></aside>
