@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3b27">
+<meta name="color-scheme" content="light dark">
+<title>Welcome to PED-Talk</title>
+<script>
+(function () {
+  try {
+    if (new URLSearchParams(location.search).get('reset') === '1') {
+      localStorage.removeItem('pedtalk-profile-v2');
+      localStorage.removeItem('pedtalk-onboarded');
+    }
+    var accountKey = Object.keys(localStorage).find(function (key) { return /^sb-.+-auth-token$/.test(key); });
+    if (accountKey) {
+      var authState = JSON.parse(localStorage.getItem(accountKey) || 'null');
+      var user = authState && (authState.user || (authState.currentSession && authState.currentSession.user));
+      var metadata = user && user.user_metadata || {};
+      if (user && (metadata.display_name || metadata.full_name)) {
+        var prior = JSON.parse(localStorage.getItem('pedtalk-profile-v2') || 'null') || {};
+        prior.name = metadata.display_name || metadata.full_name;
+        prior.ageGroup = metadata.age_group || prior.ageGroup || '';
+        prior.educationLevel = metadata.education_level || prior.educationLevel || '';
+        localStorage.setItem('pedtalk-profile-v2', JSON.stringify(prior));
+      }
+    }
+    if (localStorage.getItem('pedtalk-onboarded') === '1') location.replace('/app/index.html');
+  } catch (error) {}
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page:#f2f3ed;
+  --panel:#0b3b27;
+  --panel-deep:#06291c;
+  --panel-soft:#0d5635;
+  --accent:#00a85a;
+  --accent-bright:#00e676;
+  --mint:#a8f0ce;
+  --ink:#f7fff9;
+  --muted:rgba(247,255,249,.9);
+  --field:#fbfffc;
+  --field-ink:#10291d;
+  --field-muted:#65756c;
+  --line:rgba(255,255,255,.18);
+  --shadow:0 26px 70px rgba(7,38,24,.16);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--page)}
+body{min-height:100svh;display:grid;place-items:center;padding:18px;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+.onboard-shell{position:relative;isolation:isolate;width:min(100%,448px);min-height:min(820px,calc(100svh - 36px));height:min(820px,calc(100svh - 36px));overflow:hidden;border:7px solid rgba(255,255,255,.94);border-radius:40px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column;padding:clamp(22px,5vw,34px) clamp(20px,5vw,32px) max(22px,env(safe-area-inset-bottom));transition:background .28s ease}
+.onboard-shell::before,.onboard-shell::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.onboard-shell::before{width:270px;height:270px;right:-160px;top:-150px;border:1px solid rgba(168,240,206,.18);box-shadow:0 0 0 24px rgba(168,240,206,.035),0 0 0 52px rgba(168,240,206,.025)}
+.onboard-shell::after{width:190px;height:190px;left:-140px;bottom:90px;background:rgba(0,230,118,.06);filter:blur(2px)}
+.onboard-shell[data-step="age"]{background:linear-gradient(155deg,#0d5635 0%,#0a422c 58%,#06291c 100%)}
+.onboard-shell[data-step="education"]{background:linear-gradient(155deg,#087344 0%,#075334 58%,#063522 100%)}
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:12px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.brand-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(0,230,118,.15);border:1px solid rgba(168,240,206,.2);color:var(--accent-bright);font-size:14px}
+.skip{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:700;padding:10px 4px;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.skip:hover{text-decoration-color:currentColor}
+.progress-wrap{margin-top:23px;display:flex;align-items:center;gap:12px}
+.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1;height:5px}
+.progress span{display:block;border-radius:99px;background:rgba(255,255,255,.2);transition:background .25s ease,transform .25s ease}
+.progress span.active{background:var(--accent-bright)}
+.step-count{color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.1em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0 12px;overflow-y:auto;scrollbar-width:none}
+.main::-webkit-scrollbar{display:none}
+.illustration-wrap{position:relative;width:min(70%,246px);aspect-ratio:1.12;display:grid;place-items:center;margin:0 auto 18px;flex:none}
+.illustration-orbit{position:absolute;inset:8% 4%;border-radius:48% 52% 44% 56%;background:linear-gradient(145deg,#20c9b5,#0d9e86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 18px 42px rgba(0,0,0,.13);transform:rotate(-5deg)}
+.illustration-orbit::before,.illustration-orbit::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.46);border-radius:50%}
+.illustration-orbit::before{inset:12% 19%;transform:rotate(28deg)}
+.illustration-orbit::after{inset:22% 5%;transform:rotate(-30deg)}
+.illustration{position:relative;z-index:1;width:94%;height:94%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.12))}
+.education-illustration{width:min(76%,320px);aspect-ratio:1.12;margin:0 auto 18px;min-height:210px}
+.education-illustration .illustration{width:100%;height:100%;object-fit:contain;opacity:1;visibility:visible;filter:drop-shadow(0 16px 20px rgba(0,0,0,.2))}
+@media(max-height:700px){.education-illustration{width:min(58%,230px);min-height:160px;margin-bottom:10px}}
+.eyebrow{margin:0 0 10px;color:var(--mint);font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+h1{max-width:340px;margin:0 auto;color:var(--ink);font-size:clamp(30px,8vw,39px);font-weight:820;letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
+.description{max-width:300px;margin:12px auto 0;color:var(--muted);font-size:14px;line-height:1.55;text-wrap:pretty}
+.form-area{width:100%;margin-top:24px;text-align:left}
+.name-input,.education-select{display:block;width:100%;height:58px;padding:0 18px;border:1px solid rgba(16,41,29,.1);border-radius:16px;background:var(--field);color:var(--field-ink);font-size:16px;outline:none;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.name-input::placeholder{color:var(--field-muted);opacity:1}
+.name-input:focus,.education-select:focus{outline:3px solid rgba(0,230,118,.48);outline-offset:2px}
+.education-select{appearance:none;cursor:pointer}
+.education-value{display:none!important;position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.education-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:22px 0 0}
+.education-choice{min-height:56px;padding:12px 14px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.09);color:var(--ink);font-size:14px;font-weight:650;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.education-choice[aria-pressed="true"]{background:#00a85a;border-color:#a8f0ce;box-shadow:0 0 0 2px rgba(168,240,206,.22)}
+.education-choice:active{transform:scale(.985)}
+.education-choice:focus-visible{outline:3px solid #a8f0ce;outline-offset:3px}
+.age-option small{display:none!important}
+.age-option{justify-content:center;min-height:62px}
+@media(max-width:380px){.education-choices{grid-template-columns:1fr;gap:8px}.education-choice{min-height:50px}}
+.field-error{min-height:19px;margin:7px 3px 0;color:#fff0ee;font-size:12px;font-weight:650}
+.age-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:23px}
+.age-option{min-height:70px;padding:12px 10px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.075);color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.age-option strong{font-size:15px;font-weight:800}
+.age-option small{font-size:11px;color:var(--muted)}
+.age-option[aria-pressed="true"]{background:rgba(0,230,118,.18);border:2px solid var(--accent-bright);padding:11px 9px;box-shadow:0 0 0 3px rgba(0,230,118,.09)}
+.age-option:active{transform:scale(.985)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;position:relative;z-index:1}
+.back{min-height:52px;min-width:76px;padding:0 8px;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.back[hidden]{visibility:hidden;display:block;pointer-events:none}
+.primary{min-height:54px;min-width:148px;padding:0 24px;border:0;border-radius:999px;background:var(--accent-bright);color:#062719;font-size:15px;font-weight:850;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 24px rgba(0,230,118,.18);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.primary:hover{filter:brightness(1.04);box-shadow:0 12px 28px rgba(0,230,118,.23)}
+.primary:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-height:700px){.onboard-shell{min-height:calc(100svh - 16px);height:calc(100svh - 16px);padding-top:16px;padding-bottom:max(14px,env(safe-area-inset-bottom));border-radius:30px}.progress-wrap{margin-top:14px}.main{padding:10px 0}.illustration-wrap{width:min(54%,190px);margin-bottom:10px}.form-area{margin-top:16px}.age-list{margin-top:16px}.age-option{min-height:54px}.onboard-shell[data-step="age"] .illustration-wrap{width:min(42%,150px);margin-bottom:6px}.onboard-shell[data-step="age"] .description{margin-top:8px}.onboard-shell[data-step="age"] .age-list{margin-top:12px;gap:8px}}
+@media(max-width:360px){body{padding:8px}.onboard-shell{min-height:calc(100svh - 16px);height:calc(100svh - 16px);border-width:5px;border-radius:30px;padding-left:17px;padding-right:17px}.illustration-wrap{width:min(64%,210px)}h1{font-size:31px}.description{font-size:13px}.age-list{gap:8px}.age-option{min-height:64px;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Simplified, low-clutter onboarding selections */
+.education-value{display:none!important;position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.education-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:22px 0 0}
+.education-choice{min-height:56px;padding:12px 14px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.09);color:var(--ink);font-size:14px;font-weight:650;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.education-choice[aria-pressed="true"]{background:#00a85a;border-color:#a8f0ce;box-shadow:0 0 0 2px rgba(168,240,206,.22)}
+.education-choice:active{transform:scale(.985)}
+.education-choice:focus-visible{outline:3px solid #a8f0ce;outline-offset:3px}
+.age-option small{display:none!important}
+.age-option{justify-content:center;min-height:62px}
+@media(max-width:380px){.education-choices{grid-template-columns:1fr;gap:8px}.education-choice{min-height:50px}}
+
+/* Full-bleed onboarding on phones and tablets: remove the floating-card frame. */
+@media (max-width: 1024px), (max-height: 600px) and (pointer: coarse) {
+  html, body { width:100%; min-height:100%; margin:0; }
+  body { display:block; min-height:100svh; min-height:100dvh; padding:0; overflow-x:hidden; }
+  .onboard-shell {
+    width:100%; max-width:none; min-height:100svh; min-height:100dvh;
+    height:100svh; height:100dvh; margin:0;
+    border:0; border-radius:0; box-shadow:none;
+    padding-top:max(22px, env(safe-area-inset-top));
+    padding-right:max(20px, env(safe-area-inset-right));
+    padding-bottom:max(22px, env(safe-area-inset-bottom));
+    padding-left:max(20px, env(safe-area-inset-left));
+    overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+  }
+}
+@media (max-width: 600px) {
+  .onboard-shell { padding-left:max(22px, env(safe-area-inset-left)); padding-right:max(22px, env(safe-area-inset-right)); }
+}
+</style>
+</head>
+<body>
+<div class="onboard-shell" id="onboardShell" data-step="name">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">P</span><span>PED-Talk</span></div>
+    <button class="skip" id="skipButton" type="button" hidden>Skip</button>
+  </header>
+  <div class="progress-wrap">
+    <div class="progress" id="progress" role="progressbar" aria-label="Onboarding progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span class="active"></span><span></span><span></span></div>
+    <span class="step-count" id="stepCount">01 / 03</span>
+  </div>
+  <main class="main" id="mainContent" tabindex="-1" aria-live="polite" aria-atomic="true"></main>
+  <footer class="footer">
+    <button class="back" id="backButton" type="button" aria-label="Go back" hidden>Back</button>
+    <button class="primary" id="nextButton" type="button">Continue</button>
+  </footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var PROFILE_KEY = 'pedtalk-profile-v2';
+  var DONE_KEY = 'pedtalk-onboarded';
+  var main = document.getElementById('mainContent');
+  var shell = document.getElementById('onboardShell');
+  var progress = document.getElementById('progress');
+  var stepCount = document.getElementById('stepCount');
+  var backButton = document.getElementById('backButton');
+  var nextButton = document.getElementById('nextButton');
+  var skipButton = document.getElementById('skipButton');
+  var profile = { name:'', ageGroup:'', educationLevel:'', done:false };
+  var validAgeGroups = ['u13','t13','a19','a30'];
+  var validEducation = ['primary','jhs','shs_tvet','tertiary','graduate','not_studying'];
+  try {
+    var saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null') || {};
+    profile.name = typeof saved.name === 'string' ? saved.name.slice(0,24) : '';
+    profile.ageGroup = validAgeGroups.indexOf(saved.ageGroup) >= 0 ? saved.ageGroup : '';
+    if (!profile.ageGroup && Number(saved.age) > 0) {
+      var oldAge = Number(saved.age);
+      profile.ageGroup = oldAge < 13 ? 'u13' : oldAge <= 18 ? 't13' : oldAge <= 29 ? 'a19' : 'a30';
+    }
+    profile.educationLevel = validEducation.indexOf(saved.educationLevel) >= 0 ? saved.educationLevel : '';
+    profile.done = saved.done === true;
+  } catch (error) {}
+  function writeProfile() {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (error) {}
+  }
+  function routeForProgress() {
+    if (profile.name.trim().length < 2) return 'name';
+    if (!profile.ageGroup) return 'age';
+    if (!profile.educationLevel) return 'education';
+    return 'education';
+  }
+  function go(route) {
+    location.hash = route;
+    render(route);
+  }
+  function setProgress(step) {
+    Array.prototype.forEach.call(progress.children, function (segment, index) {
+      segment.classList.toggle('active', index < step);
+    });
+    progress.setAttribute('aria-valuenow', String(step));
+    stepCount.textContent = '0' + step + ' / 03';
+    shell.dataset.step = step === 1 ? 'name' : step === 2 ? 'age' : 'education';
+    backButton.hidden = step === 1;
+    skipButton.hidden = step !== 3;
+  }
+  function illustration(src, alt) {
+    return '<div class="illustration-wrap"><div class="illustration-orbit" aria-hidden="true"></div><img class="illustration" src="assets/onboarding/' + src + '" alt="' + alt + '" fetchpriority="high"></div>';
+  }
+  function render(route) {
+    if (route !== 'name' && route !== 'age' && route !== 'education') route = routeForProgress();
+    var step = route === 'name' ? 1 : route === 'age' ? 2 : 3;
+    setProgress(step);
+    nextButton.textContent = step === 3 ? 'Start listening' : 'Continue';
+    if (route === 'name') {
+      main.innerHTML = '<section class="panel" aria-labelledby="heading">' +
+        illustration('together_j0gj.svg','Illustration of people together') +
+        
+        '<h1 id="heading">What should we call you?</h1>' +
+        
+        '<div class="form-area"><label class="sr-only" for="yourName">Your name</label><input class="name-input" id="yourName" name="name" type="text" placeholder="Your name" minlength="2" maxlength="24" autocomplete="given-name" required><p class="field-error" id="nameError" role="alert" aria-live="polite"></p></div>' +
+        '</section>';
+      var input = document.getElementById('yourName');
+      input.value = profile.name;
+      input.addEventListener('input', function () { input.removeAttribute('aria-invalid'); document.getElementById('nameError').textContent = ''; });
+      input.addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); nextButton.click(); } });
+      nextButton.onclick = function () {
+        var name = input.value.trim();
+        if (name.length < 2) { input.setAttribute('aria-invalid','true'); document.getElementById('nameError').textContent = 'Please enter at least 2 characters.'; input.focus(); return; }
+        profile.name = name.slice(0,24); writeProfile(); go('age');
+      };
+    } else if (route === 'age') {
+      var ageOptions = [
+        ['u13','Under 13'],
+        ['t13','13–18'],
+        ['a19','19–29'],
+        ['a30','30+']
+      ];
+      main.innerHTML = illustration('questions_75e0.svg','Illustration representing a question') +
+        '<h1 id=\"heading\">Which age group are you in?</h1>' +
+        '<div class=\"age-list\" id=\"ageOptions\" role=\"group\" aria-label=\"Choose your age group\"></div><p class=\"field-error\" id=\"ageError\" role=\"alert\" aria-live=\"polite\"></p>';
+      var list = document.getElementById('ageOptions');
+      ageOptions.forEach(function (option) {
+        var button = document.createElement('button');
+        button.type = 'button'; button.className = 'age-option';
+        button.setAttribute('aria-pressed', profile.ageGroup === option[0] ? 'true' : 'false');
+        var strong = document.createElement('strong'); strong.textContent = option[1];
+        button.appendChild(strong);
+        button.addEventListener('click', function () {
+          profile.ageGroup = option[0];
+          Array.prototype.forEach.call(list.children, function (item) { item.setAttribute('aria-pressed','false'); });
+          button.setAttribute('aria-pressed','true'); writeProfile();
+        });
+        list.appendChild(button);
+      });
+      nextButton.onclick = function () {
+        if (!profile.ageGroup) { document.getElementById('ageError').textContent = 'Choose an age group to continue.'; return; }
+        go('education');
+      };
+    } else {
+      main.innerHTML = '<div class="illustration-wrap education-illustration"><div class="illustration-orbit" aria-hidden="true"></div><img class="illustration" src="/app/assets/onboarding/graduation-cap-degree.webp?v=3" alt="Three-dimensional emerald graduation cap, gold tassel, rolled degree certificate and medal" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src=\'/app/assets/onboarding/graduation-cap-degree.svg?v=3\'"></div>' +
+        '<h1 id=\"heading\">What is your education level?</h1>' +
+        '<div class=\"education-choices\" id=\"educationChoices\" role=\"group\" aria-label=\"Choose your education level\"></div>' +
+        '<select class=\"education-value\" id=\"educationLevel\" tabindex=\"-1\" aria-hidden=\"true\"><option value=\"\"></option><option value=\"primary\">Primary school</option><option value=\"jhs\">Junior high school (JHS)</option><option value=\"shs_tvet\">Senior high / TVET</option><option value=\"tertiary\">Tertiary / University</option><option value=\"graduate\">Graduate / Postgraduate</option><option value=\"not_studying\">Not currently studying</option></select>' +
+        '<p class=\"field-error\" id=\"educationError\" role=\"alert\" aria-live=\"polite\"></p>';
+      var select = document.getElementById('educationLevel');
+      var educationChoices = document.getElementById('educationChoices');
+      var educationOptions = [['primary','Primary school'],['jhs','Junior high school (JHS)'],['shs_tvet','Senior high / TVET'],['tertiary','Tertiary / University'],['graduate','Graduate / Postgraduate'],['not_studying','Not currently studying']];
+      select.value = profile.educationLevel;
+      educationOptions.forEach(function (option) {
+        var choice = document.createElement('button'); choice.type = 'button'; choice.className = 'education-choice';
+        choice.textContent = option[1]; choice.setAttribute('aria-pressed', profile.educationLevel === option[0] ? 'true' : 'false');
+        choice.addEventListener('click', function () {
+          select.value = option[0]; profile.educationLevel = option[0]; writeProfile();
+          Array.prototype.forEach.call(educationChoices.children, function (item) { item.setAttribute('aria-pressed','false'); });
+          choice.setAttribute('aria-pressed','true'); document.getElementById('educationError').textContent = '';
+        });
+        educationChoices.appendChild(choice);
+      });
+      nextButton.onclick = finish;
+      skipButton.onclick = function () { select.value = ''; profile.educationLevel = ''; writeProfile(); finish(true); };
+    }
+    main.scrollTop = 0;
+  }
+  function finish(skipped) {
+    var select = document.getElementById('educationLevel');
+    if (select && !select.value && !skipped) { document.getElementById('educationError').textContent = 'Choose an option or skip this step.'; var firstChoice = document.querySelector('.education-choice'); if (firstChoice) firstChoice.focus(); return; }
+    if (select) profile.educationLevel = select.value;
+    if (profile.name.trim().length < 2 || !profile.ageGroup || (!profile.educationLevel && !skipped)) return;
+    profile.done = true; writeProfile();
+    try { localStorage.setItem(DONE_KEY,'1'); } catch (error) {}
+    nextButton.disabled = true; nextButton.textContent = 'Welcome in…';
+    location.replace('/app/index.html');
+  }
+  backButton.addEventListener('click', function () { go(location.hash === '#education' ? 'age' : 'name'); });
+  var initial = location.hash.replace('#','');
+  if (!['name','age','education'].includes(initial)) initial = routeForProgress();
+  if (initial === 'age' && profile.name.trim().length < 2) initial = 'name';
+  if (initial === 'education' && !profile.ageGroup) initial = profile.name.trim().length >= 2 ? 'age' : 'name';
+  if (initial === 'name' && profile.name.trim().length >= 2 && profile.ageGroup && !location.hash) initial = 'education';
+  if (!location.hash || location.hash !== '#' + initial) history.replaceState(null,'',location.pathname + location.search + '#' + initial);
+  render(initial);
+  window.addEventListener('hashchange', function () { render(location.hash.replace('#','')); });
+})();
+</script>
+</body>
+</html>

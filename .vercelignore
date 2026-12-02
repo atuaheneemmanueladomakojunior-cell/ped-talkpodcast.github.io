@@ -1,0 +1,5 @@
+**/*.bak-*
+**/*.pre-player-repair
+tests/
+README.md
+OneSignalSDK-v16-ServiceWorker.zip

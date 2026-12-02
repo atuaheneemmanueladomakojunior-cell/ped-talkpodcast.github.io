@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('pedtalk-onboarded') === '1') return;
+    var onboardingProfile = JSON.parse(localStorage.getItem('pedtalk-profile-v2') || 'null');
+    var legacy = JSON.parse(localStorage.getItem('pedtalk-user-profile-v1') || 'null');
+    var localProfile = onboardingProfile && onboardingProfile.name ? onboardingProfile : legacy;
+    if (localProfile && typeof localProfile.name === 'string' && localProfile.name.trim() && (localProfile.ageGroup || Number(localProfile.age) > 0) && localProfile.educationLevel) {
+      localStorage.setItem('pedtalk-onboarded', '1');
+      return;
+    }
+    var accountKey = Object.keys(localStorage).find(function (key) { return /^sb-.+-auth-token$/.test(key); });
+    if (accountKey) {
+      var authState = JSON.parse(localStorage.getItem(accountKey) || 'null');
+      var user = authState && (authState.user || (authState.currentSession && authState.currentSession.user));
+      var metadata = user && user.user_metadata || {};
+      if (user && (metadata.display_name || metadata.full_name)) {
+        var accountProfile = { name: metadata.display_name || metadata.full_name, ageGroup: metadata.age_group || '', educationLevel: metadata.education_level || '', done: false };
+        localStorage.setItem('pedtalk-profile-v2', JSON.stringify(accountProfile));
+        if (accountProfile.ageGroup && accountProfile.educationLevel) {
+          accountProfile.done = true;
+          localStorage.setItem('pedtalk-profile-v2', JSON.stringify(accountProfile));
+          localStorage.setItem('pedtalk-onboarded', '1');
+          return;
+        }
+      }
+    }
+    location.replace('./onboarding.html');
+  } catch (error) {}
+})();
+</script>
+<script>
+(function(){
+  try {
+    var KEY = 'pedtalk-theme';
+    var saved = localStorage.getItem(KEY);
+    if (saved !== 'light' && saved !== 'dark' && saved !== 'system') {
+      var legacy = localStorage.getItem('ped-talk-app-theme-v2') || localStorage.getItem('theme');
+      if (legacy === 'light' || legacy === 'dark' || legacy === 'system') {
+        saved = legacy;
+        localStorage.setItem(KEY, legacy);
+      }
+    }
+    localStorage.removeItem('ped-talk-app-theme-v2');
+    if (['light', 'dark', 'system'].includes(localStorage.getItem('theme'))) localStorage.removeItem('theme');
+    var mode = (saved === 'light' || saved === 'dark' || saved === 'system') ? saved : 'system';
+    var dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var root = document.documentElement;
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-theme-mode', mode);
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    root.classList.add('no-theme-transition');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta name="theme-color" content="#F7F3EA">
+<meta name="description" content="PED-Talk — hope, scripture and conversations that help us grow.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="../icons/ped-talk-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./app.css?v=2241">
+<title>PED-Talk App</title>
+<link rel="stylesheet" href="./cinema-reviews.css?v=2">
+<link rel="stylesheet" href="./now-playing.css?v=5">
+<link rel="stylesheet" href="./home-experience.css?v=23">
+<link rel="stylesheet" href="./gear-picker.css?v=11">
+<link rel="stylesheet" href="./world-post-sheet.css?v=4">
+<link rel="stylesheet" href="./player-refinement.css?v=13">
+<script>
+(function(){try{var d=new Date(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');var p=new URLSearchParams(location.search||''),h=String(location.hash||'').replace(/^#/,'');var deep=/(?:episode|shared|share)\.html$/i.test(location.pathname)||['episode','share','shared'].some(function(k){return p.has(k);})||/^(?:\/)?(?:episode|share|shared)(?:[/:=?-]|$)/i.test(h);if(!deep&&localStorage.getItem('pedtalk-scripture-day')!==day)document.documentElement.classList.add('pedtalk-scripture-pending');}catch(e){}})();
+</script>
+<style id="pedtalk-original-three-nav">body nav.bottom-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}body nav.bottom-nav>button{min-width:0!important;width:100%!important}</style>
+<link rel="stylesheet" href="./player-final.css?v=11">
+</head>
+<body>
+<header class="topbar" id="appTopbar"><div class="topbar-identity"><button class="pedtalk-profile-trigger" id="pedtalkProfileTrigger" type="button" aria-label="Open your listener profile" title="Your listener profile"><span class="pedtalk-profile-avatar"><span id="pedtalkProfileInitial">P</span><span id="user-streak-badge" role="img" aria-label="Keep the Spark personal streak badge" title="Keep the Spark"><img src="./assets/user-streak-flame.jpg" alt="" draggable="false"></span></span><span class="pedtalk-profile-copy"><span id="pedtalkProfileName">Listener</span><small>KEEP THE SPARK</small></span></button><a class="brand" href="./"><img src="../icons/ped-talk-icon.svg" alt=""> <span>PED-TALK<small>ANAGKAZO MEDIA</small></span></a></div><div class="topbar-actions"><span class="live-dot">A brighter day</span><div class="settings-orbit" id="settingsOrbit"><button class="app-utility-button app-share-button" id="appShareButton" type="button" aria-label="Share PED-Talk with a friend" title="Share PED-Talk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2m-6.6 7 6.6 4.2"/></svg></button><button class="app-utility-button app-notification-button" id="appNotificationButton" type="button" aria-label="Turn on notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i class="notification-indicator" aria-hidden="true"></i></button><button id="appSettingsButton" class="app-settings-header-button" type="button" aria-label="Open quick settings" aria-expanded="false" title="Quick settings"><svg class="quick-settings-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><path d="M13 4v6M7 14v6"/></svg></button><button class="settings-orbit-theme" id="settingsThemeButton" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"/></svg></button></div><button class="app-install-button" id="appInstallButton" type="button">Install</button></div></header><aside class="install-guide" id="installGuide" hidden><div><strong>Take PED-Talk with you.</strong><p id="installStatus" role="status" aria-live="polite">Tap Install to add the PED-Talk app to your phone.</p></div></aside>
+<section id="dailyScriptureScreen" class="daily-scripture-screen" hidden role="dialog" aria-modal="true" aria-labelledby="dailyScriptureTitle" aria-describedby="dailyScriptureVerse">
+ <div class="daily-scripture-card">
+  <p class="daily-scripture-eyebrow">A MOMENT OF HOPE</p>
+  <h1 class="daily-scripture-title" id="dailyScriptureTitle">Gift of Hope.</h1>
+  <p class="daily-scripture-label" id="dailyScriptureLabel">TODAY'S SCRIPTURE</p>
+  <blockquote class="daily-scripture-verse" id="dailyScriptureVerse"></blockquote>
+  <p class="daily-scripture-reference" id="dailyScriptureReference"></p>
+  <button type="button" class="daily-scripture-open" id="dailyScriptureOpenBible" data-open-bible>Open Bible <span aria-hidden="true">↗</span></button>
+  <p class="daily-scripture-hint">Swipe up to continue</p>
+ </div>
+</section>
+<main id="homeView" class="home-experience" aria-label="PED-Talk Home">
+ <section class="home-greeting-row" aria-label="Welcome">
+  <p class="home-greeting" id="homeGreeting">Welcome back</p>
+  <canvas class="home-gear-stage" id="homeGearStage" role="img" aria-label="Interactive 3D listening gear. Drag sideways to rotate."></canvas>
+ </section>
+ <nav class="home-gear-picker" id="homeGearPicker" aria-label="Listening gear choices"></nav>
+ <p class="home-gear-status" id="homeGearStatus" role="status" aria-live="polite"></p>
+ <section class="home-section" aria-labelledby="homeContinueHeading">
+  <div class="home-section-heading"><div><h2 id="homeContinueHeading">Continue listening</h2></div></div>
+  <article class="home-continue-card">
+   <button type="button" class="home-continue-cover" id="homeContinueCoverButton" aria-label="Open episode details" disabled><img id="homeContinueCoverImage" alt="" hidden></button>
+   <div class="home-continue-copy">
+    <h2 id="homeContinueTitle">Preparing your listening library…</h2>
+    <p class="home-continue-meta" id="homeContinueMeta">PED-Talk Podcast</p>
+    <div class="home-continue-progress" role="progressbar" aria-label="Episode progress" aria-valuemin="0" aria-valuemax="100"><span id="homeContinueProgress"></span></div>
+    <p class="home-continue-remaining" id="homeContinueRemaining">Finding your last episode</p>
+   </div>
+   <button type="button" class="home-play-button" id="homeContinuePlay" aria-label="Play episode" disabled>▶</button>
+  </article>
+  <p class="home-empty" id="homeEpisodeEmpty" hidden>Your episodes will appear here as soon as the listening library loads.</p>
+ </section>
+ <section class="home-section home-studio-section" aria-label="From the studio">
+  <!-- Studio photograph: 2H Media via Unsplash, used under the Unsplash License. -->
+  <a class="home-feature-card" href="#homeGearPicker" aria-label="Explore the audio gear used by PED-Talk creators">
+   <img src="./assets/home-studio-audio.jpg" alt="Studio notes and a reading desk used in the PED-Talk creative process" loading="eager" decoding="async">
+   <span class="home-feature-copy"><small>FROM THE STUDIO</small><strong>Designed for great sound</strong><span>Explore the audio gear used by PED-Talk creators</span></span>
+  </a>
+ </section>
+ <section class="home-section home-new-section" aria-labelledby="homeNewEpisodesHeading">
+  <div class="home-section-heading"><div><h2 id="homeNewEpisodesHeading">New episodes</h2><p class="home-section-subtitle">Fresh conversations from PED-Talk</p></div><button type="button" class="home-text-link" data-show-view="episodes">See all</button></div>
+  <div class="home-episode-list" id="homeNewEpisodes" aria-live="polite"><div class="home-episode-skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+ </section>
+ <section class="home-section home-upcoming-section" aria-labelledby="homeUpcomingHeading">
+  <div class="home-section-heading"><div><h2 id="homeUpcomingHeading">Coming up</h2><p class="home-section-subtitle">A little more to look forward to</p></div><button type="button" class="home-text-link" id="homeComingUp">View archive</button></div>
+  <div class="home-upcoming-track" id="homeUpcomingTrack" aria-label="Upcoming PED-Talk conversations" aria-live="polite"><div class="home-upcoming-skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+ </section>
+ <section class="home-explore" aria-labelledby="homeExploreHeading">
+  <div class="home-section-heading"><h2 id="homeExploreHeading">Explore</h2></div>
+  <div class="home-explore-grid">
+   <button type="button" class="home-explore-button" data-home-action="hope"><span class="home-explore-icon" aria-hidden="true">✦</span><span>Hope</span></button>
+   <button type="button" class="home-explore-button" data-show-view="bible"><span class="home-explore-icon" aria-hidden="true">⌘</span><span>Bible</span></button>
+   <button type="button" class="home-explore-button" data-show-view="books"><span class="home-explore-icon" aria-hidden="true">▤</span><span>Books</span></button>
+   <button type="button" class="home-explore-button" data-show-view="reading-stats"><span class="home-explore-icon" aria-hidden="true">◷</span><span>Journey</span></button>
+   <button type="button" class="home-explore-button" data-show-view="the-show"><span class="home-explore-icon" aria-hidden="true">◉</span><span>The Show</span></button>
+  </div>
+ </section>
+ <div class="home-legacy" hidden aria-hidden="true">
+ <div class="home-skeleton-overlay" aria-hidden="true">
+  <div class="home-skeleton-hero"><i></i><i></i><i></i></div>
+  <div class="home-skeleton-feature"><div class="home-skeleton-heading"><i></i><i></i></div><i class="home-skeleton-image"></i><div class="home-skeleton-lines"><i></i><i></i></div></div>
+  <div class="home-skeleton-season"><i></i><i></i><div><i></i><i></i></div></div>
+ </div>
+<div class="home-legacy-scripture" hidden aria-hidden="true"><div id="giftDevotional" class="hope-devotional" aria-live="polite" aria-atomic="true"><span class="verse-label" id="giftVerseLabel">TODAY'S SCRIPTURE</span><blockquote id="giftVerse">“For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.”</blockquote><p id="giftReference">John 3:16 · World English Bible</p></div></div>
+<section class="upcoming-section" aria-label="PED-Talk featured slides">
+ <div class="app-showcase" id="appShowcase">
+  <div class="app-showcase-track" id="appShowcaseTrack">
+   <article class="app-showcase-slide app-showcase-upcoming" aria-label="Upcoming episodes">
+    <div class="upcoming-card upcoming-image-only"><div class="upcoming-artwork"><img id="appUpcomingGraphic" class="upcoming-photo" alt="Upcoming PED-Talk episodes" src="../assets/up-next-template.jpg" loading="eager" decoding="async" fetchpriority="high"></div></div>
+   </article>
+   
+   <article class="app-showcase-slide app-showcase-voice" aria-label="Voice of Healing">
+    <img src="../assets/voice-of-healing.jpg" alt="A person wearing headphones in a recording studio" loading="lazy"><div class="voice-shade"></div><div class="voice-copy"><p class="eyebrow">VOICE OF HEALING</p><h2>There is power in being heard.</h2><p>Stories, sound and stillness for the moments that need a gentler place to land.</p></div><span class="showcase-index">03 / 03</span>
+   </article>
+   <article class="app-showcase-slide app-showcase-world" aria-label="Across Every Room"><img src="../assets/across-every-room-blue.jpg" alt="A blue space-themed globe representing conversations across every room" loading="lazy"><div class="world-shade"></div><div class="world-copy"><p class="eyebrow">ACROSS EVERY ROOM</p><h2>Brighter conversations for a wider world.</h2><p>Stories that travel beyond one room, one voice and one moment.</p></div><span class="showcase-index">04 / 04</span></article>
+  </div>
+ </div>
+</section>
+<section class="library current-season-section" id="currentSeason"><div class="section-head"><div><p class="eyebrow">LISTEN & GROW</p><h2 id="currentSeasonHeading">Current season</h2></div><button class="text-link archive-link" type="button" data-view="episodes">All seasons <span>→</span></button></div>
+<div id="episodeGroups"><p class="loading">Preparing your listening library…</p></div>
+</section>
+<section class="bible-promo explore-promo"><div class="explore-promo-copy"><p class="eyebrow">DISCOVER THE WORD</p><h2>Explore the Bible.</h2><p>Walk through unforgettable lives, turning points and moments that shaped the story of Scripture.</p><span class="home-tile-hint">Tap anywhere to explore stories <span class="home-hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/></svg></span></span></div><div class="explore-promo-art" aria-hidden="true"><svg viewBox="0 0 260 190"><defs><linearGradient id="exploreGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8aabd5"/><stop offset="1" stop-color="#39567b"/></linearGradient></defs><circle cx="143" cy="88" r="76" fill="#8aabd5" opacity=".12"/><path d="M36 144 91 57l38 54 27-36 70 69Z" fill="#273e5d"/><path d="m91 57 38 54 27-36 70 69H36Z" fill="url(#exploreGlow)" opacity=".88"/><path d="M111 136V83l22-13 22 13v53m-36-35h28m-14-21v67" fill="none" stroke="#e9f0f8" stroke-width="4" stroke-linecap="round"/><path d="M35 151h190" stroke="#c8d7eb" stroke-width="2" opacity=".55"/><circle cx="205" cy="37" r="5" fill="#b6ceed"/><circle cx="54" cy="42" r="3" fill="#b6ceed"/></svg></div></section>
+<button type="button" class="home-history-card" data-view="episodes" aria-label="Open the PED-Talk season archive">
+ <span class="home-history-copy"><span class="eyebrow">YOUR PED-TALK HISTORY</span><strong>Seasons upon seasons…</strong><span>Revisit the conversations, stories and lessons from every season.</span><small>Explore the archive <span aria-hidden="true">→</span></small></span>
+ <span class="home-history-mark" aria-hidden="true">▤</span>
+</button>
+</div>
+</main>
+<section id="exploreBibleView" class="explore-bible-view" hidden>
+ <header class="explore-page-head"><button type="button" class="explore-back" data-view="status">‹ Status</button><div><p class="eyebrow">DISCOVER THE WORD</p><h2>Explore the Word</h2><p>Meet the people, places and moments through which God’s story unfolds.</p></div></header>
+ <section id="exploreDailyVisual" class="explore-daily-visual" data-image-state="fallback" aria-labelledby="exploreDailyTitle">
+  <div class="explore-daily-overlay" aria-hidden="true"></div>
+  <div class="explore-daily-copy">
+   <p class="eyebrow" id="exploreDailyEyebrow">TODAY’S BIBLE MOMENT</p>
+   <span class="explore-daily-testament" id="exploreDailyTestament">DAILY REFLECTION</span>
+   <h3 id="exploreDailyTitle">A story of faith and promise</h3>
+   <p id="exploreDailyReference">Explore a passage from Scripture</p>
+   <span class="explore-daily-date" id="exploreDailyDate"></span>
+  </div>
+  <span class="explore-daily-credit">EXPLORE THE BIBLE</span>
+ </section>
+ <div class="explore-category-tabs" role="tablist" aria-label="Explore Bible categories"><button type="button" class="active" data-explore-category="stories" role="tab" aria-selected="true">Stories <span>01</span></button><button type="button" data-explore-category="history" role="tab" aria-selected="false">History <span>02</span></button></div>
+ <div class="explore-section-intro"><div><p class="eyebrow" id="exploreCategoryEyebrow">PEOPLE & THEIR JOURNEYS</p><h3 id="exploreCategoryTitle">Stories of faith, courage & purpose</h3></div><p id="exploreCategoryDescription">Discover the lives behind some of Scripture’s most unforgettable moments.</p></div>
+ <div id="exploreStoryGrid" class="explore-story-grid" aria-live="polite"></div>
+ <article id="exploreStoryDetail" class="explore-story-detail" hidden><button type="button" class="explore-back explore-detail-back" id="exploreDetailBack">‹ Back to stories</button><div id="exploreStoryArticle"></div><button type="button" class="explore-back explore-detail-bottom" id="exploreDetailBottom">Back to the collection</button></article>
+</section>
+<section id="bibleView" class="bible-view" hidden><div class="bible-head"><div><p class="eyebrow">THE WORD, WITH YOU</p><h2>Read the Word</h2></div></div><div class="bible-picker">
+ <div class="bible-picker-heading"><span>01</span><div><h3>Choose a testament</h3><p>Start with the Old or New Testament</p></div></div>
+ <div class="testament-tiles" id="testamentTiles"><button type="button" class="testament-tile active" data-testament="OT"><span class="tile-symbol samuel-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 25 10 23 16 29 21 27 27 32 34H8l5-7-2-6 6-5-2-6z"/><path d="M16 13h8M14 22h12M20 27v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M27 5c4 1 6 4 5 7-3 0-6-2-7-5z"/></svg></span><span><strong>Old Testament</strong><small>39 books</small></span><span class="tile-arrow">→</span></button><button type="button" class="testament-tile" data-testament="NT"><span class="tile-symbol cross-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M17 5h6v10h9v6h-9v14h-6V21H8v-6h9z"/></svg></span><span><strong>New Testament</strong><small>27 books</small></span><span class="tile-arrow">→</span></button></div>
+ <div id="booksStage" class="bible-stage" hidden><div class="bible-stage-heading"><button type="button" class="bible-back" data-bible-back="testaments">Back</button><div><h3 id="booksStageTitle">Old Testament</h3><p>Choose a book</p></div></div><div class="bible-book-grid" id="bibleBookTiles" aria-label="Bible books"></div></div>
+ <div id="chaptersStage" class="bible-stage" hidden><div class="bible-stage-heading"><button type="button" class="bible-back" data-bible-back="books">Back</button><div><h3 id="chaptersStageTitle">Choose a chapter</h3><p>Tap a chapter to read its scripture</p></div></div><div class="bible-chapter-grid" id="bibleChapterTiles" aria-label="Bible chapters"></div></div>
+ <select id="bibleTestament" class="bible-native-select" aria-hidden="true" tabindex="-1"><option value="OT">Old Testament</option><option value="NT">New Testament</option></select><select id="bibleBook" class="bible-native-select" aria-hidden="true" tabindex="-1"></select><select id="bibleChapter" class="bible-native-select" aria-hidden="true" tabindex="-1"></select>
+</div><div class="bible-search"><input id="bibleSearch" type="search" placeholder="Find a verse or phrase…"><button id="bibleSearchButton" type="button">Search</button></div><div id="bibleSearchResults" class="bible-search-results" hidden></div><article class="bible-reader" id="bibleReader" hidden><div class="bible-reader-top"><div><p class="reader-kicker">WORLD ENGLISH BIBLE · PUBLIC DOMAIN</p><h3 id="bibleTitle">Scripture</h3></div><div class="bible-reader-tools"><button type="button" class="bible-reader-home" id="bibleReaderHome" aria-label="Return to home">⌂ </button><button type="button" id="bibleLibraryToggle" class="bible-library-toggle" aria-label="Open My Bible library">My Bible</button><button type="button" id="bibleModeToggle" class="bible-mode-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg id="bibleSunIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg id="bibleMoonIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg></button></div></div><div class="bible-reader-actions"><button type="button" class="bible-back" data-bible-back="chapters">Back to chapters</button><span id="bibleSelectedVerse">Tap a verse to select it</span></div><div class="bible-selection-actions bible-floating-actions" id="bibleSelectionActions" hidden><span id="bibleSelectionCount">0 selected</span><button type="button" id="bibleHighlightButton">Highlight</button><button type="button" id="bibleSaveSelection">Save</button><button type="button" id="bibleCommentSelection">Comment</button><div class="bible-highlight-palette" id="bibleHighlightPalette" role="group" aria-label="Choose brush colour" hidden><button type="button" data-highlight-color="pink" aria-label="Pink highlight" aria-pressed="false"><i></i></button><button type="button" data-highlight-color="cyan" aria-label="Cyan highlight" aria-pressed="false"><i></i></button><button type="button" data-highlight-color="blue" aria-label="Blue highlight" aria-pressed="false"><i></i></button><button type="button" data-highlight-color="purple" aria-label="Purple highlight" aria-pressed="false"><i></i></button></div><div class="bible-verse-comment-box" id="bibleVerseCommentBox" hidden><textarea id="bibleVerseCommentInput" rows="2" maxlength="500" placeholder="Write a note or comment about this scripture…"></textarea><button type="button" id="bibleSaveComment">Save comment</button></div></div><div id="bibleVerses" class="bible-verses"><p class="loading">Choose a chapter to read.</p></div><div class="bible-pager"><button id="biblePrev" type="button"><span>Previous chapter</span></button><span id="biblePosition"></span><button id="bibleNext" type="button"><span>Next chapter</span></button></div></article></section>
+<section id="bibleLibraryView" class="bible-library-view" hidden>
+ <header class="bible-library-page-head"><div class="bible-library-title-row"><div><p class="reader-kicker">YOUR PERSONAL SCRIPTURE LIBRARY</p><h2>My Bible</h2><p class="bible-library-subtitle">Your saved passages, highlights and notes.</p></div><button type="button" class="bible-library-return" id="bibleLibraryReturn">Back</button></div></header>
+ <nav class="bible-library-tabs" aria-label="Bible library sections"><button type="button" id="bibleHighlightsToggle">Highlights <span id="bibleHighlightsCount">0</span></button><button type="button" id="bibleSavedToggle" class="active">Saved Scriptures <span id="bibleSavedCount">0</span></button><button type="button" id="bibleNotesToggle">My Notes</button></nav>
+ <section class="bible-highlights-panel" id="bibleHighlightsPanel" hidden><div class="bible-highlights-head"><h3>My Highlights</h3></div><div id="bibleHighlightsList"><p class="bible-highlights-empty">Your brush highlights will appear here.</p></div></section>
+ <section class="bible-highlights-panel" id="bibleSavedPanel"><div class="bible-highlights-head"><h3>Saved Scriptures</h3></div><div id="bibleSavedList"><p class="bible-highlights-empty">Your saved scriptures will appear here.</p></div></section>
+ <section class="bible-highlights-panel" id="bibleNotesPanel" hidden><div class="bible-highlights-head"><h3>My Notes</h3></div><div id="bibleNotesList"><p class="bible-highlights-empty">Your scripture notes will appear here.</p></div></section>
+</section>
+<section id="statusView" class="status-view" hidden>
+ <header class="status-head"><div class="status-head-copy"><p class="eyebrow">YOUR ACTIVITY</p><h2>Status</h2><p>See your reading rhythm and continue exploring.</p></div><button type="button" class="status-profile-ring" id="statusProfileRing" aria-label="Open profile and app settings" title="Profile and settings"><span id="statusProfileInitial" aria-hidden="true">•</span></button></header>
+ <button type="button" class="status-stat-card" data-show-view="reading-stats" aria-label="Open reading statistics and overview">
+  <span class="status-stat-heading"><span><small>READING STATISTICS</small><strong>Reading statistics</strong><em id="statusReadingSummaryDetail">Your reading time will appear here as you read.</em></span><span class="status-stat-symbol" aria-hidden="true">◷</span></span>
+  <span class="status-stat-values"><span>Today<strong id="statusReadingToday">0m</strong></span><span>This week<strong id="statusReadingWeek">0m</strong></span><span>This month<strong id="statusReadingMonth">0m</strong></span></span>
+  <span class="status-stat-action">Open reading overview <span aria-hidden="true">→</span></span>
+ </button>
+ <section class="status-feature-grid" aria-label="Explore PED-Talk">
+  <button type="button" class="show-resource status-feature-card" data-show-view="bible"><span><small>01 · READ THE WORD</small><strong>Read the Word</strong><em>Read Scripture, passages and saved highlights.</em></span><span class="show-resource-icon show-resource-icon-book" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C9.5 4.8 6.5 4.5 3 5.5v13c3.5-1 6.5-.7 9 1 2.5-1.7 5.5-2 9-1v-13c-3.5-1-6.5-.7-9 1Z"/><path d="M12 6.5v13"/></svg></span></button>
+  <button type="button" class="show-resource status-feature-card" data-show-view="explore-bible"><span><small>02 · SCRIPTURE STORIES</small><strong>Explore the Word</strong><em>Meet the people and moments behind Scripture.</em></span><span class="show-resource-icon show-resource-icon-discover" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="m15.5 8.5-2.3 4.7-4.7 2.3 2.3-4.7 4.7-2.3Z"/></svg></span></button>
+  <button type="button" class="show-resource status-feature-card" data-show-view="books"><span><small>03 · ANAGKAZO LIBRARY</small><strong>Explore Books</strong><em>Discover the growing reading library.</em></span><span class="show-resource-icon show-resource-icon-library" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="Minimal hand-drawn Greek pillar"><path d="M9 9c4-2 26-2 30 0M11 12c7 1 19 1 26 0M13 15h22M15 16v22M19 16v22M29 16v22M33 16v22M12 38c7 2 17 2 24 0M9 41c10 3 20 3 30 0M8 8c-1 2 0 4 3 5m29-5c1 2 0 4-3 5"/><path d="M17 8c1-3 3-4 7-4s6 1 7 4"/></svg></span></button>
+  <button type="button" class="show-resource status-feature-card" data-show-view="reading-stats"><span><small>04 · YOUR JOURNEY</small><strong>Your Reading Journey</strong><em>Review your reading time and progress.</em></span><span class="show-resource-icon show-resource-icon-journey" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm16-8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM6.5 16h3a4 4 0 0 0 4-4v-1a3 3 0 0 1 3-3H17"/><path d="m14 5 3 3-3 3"/></svg></span></button>
+ 
+ </section>
+</section>
+<section id="readingStatsView" class="reading-stats-view" hidden>
+ <header class="reading-stats-head"><div><p class="reader-kicker">YOUR PERSONAL LIBRARY</p><h2>Your Reading Journey</h2><p>A quiet place to see your progress, revisit what you have read and continue where you paused.</p></div><button type="button" class="reading-stats-back" data-view="status">‹ Back to Status</button></header>
+ <section class="reading-summary-card"><div class="reading-summary-top"><div><p class="eyebrow">YOUR READING RHYTHM</p><h3 id="readingSummaryTitle">Every moment in the Word counts.</h3><p id="readingSummaryDetail">Your reading time will appear here as you read. Your progress stays private on this device.</p></div><span class="reading-summary-icon" aria-hidden="true">◷</span></div>
+ <div class="reading-time-grid"><button type="button" class="reading-time-card" data-reading-period="today" aria-label="Open today reading details"><span>Today</span><strong id="readingToday">0m</strong><small>View details</small></button><button type="button" class="reading-time-card" data-reading-period="week" aria-label="Open this week reading details"><span>This week</span><strong id="readingWeek">0m</strong><small>View details</small></button><button type="button" class="reading-time-card" data-reading-period="month" aria-label="Open this month reading details"><span>This month</span><strong id="readingMonth">0m</strong><small>View details</small></button></div></section>
+ <section class="reading-section"><div class="reading-section-head"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h3>Continue reading</h3></div><span id="readingProgressCount">0 items</span></div><div id="readingContinueList" class="reading-continue-grid"><p class="reading-empty">Your recently read books and Bible passages will appear here.</p></div></section>
+ <section class="reading-section"><div class="reading-section-head"><div><p class="eyebrow">KEEP WHAT INSPIRES YOU</p><h3>Saved articles & snippets</h3></div></div><div id="readingSnippetsList" class="reading-snippets-list"><p class="reading-empty">Saved articles and reading snippets will appear here when you add them.</p></div></section>
+ <p class="reading-local-note">Your reading history is stored on this device. It is private to this app installation and is not synced to an account yet.</p>
+</section>
+<section id="booksView" class="books-view" hidden><div class="bible-head"><div><p class="eyebrow">ANAGKAZO MEDIA LIBRARY</p><h2>Explore books.</h2><p class="bible-intro">A growing reading library across life, leadership and imagination. Titles will be added soon.</p></div></div><div class="book-categories"><button type="button" class="book-category book-category-action" data-open-fiction-archive><span>01</span><h3>Fiction</h3><p>Imaginative stories and creative worlds.</p><small>Explore fiction →</small><img class="book-category-thumb" src="../assets/images/library/fiction.jpg" alt="Fiction book thumbnail"></button><button type="button" class="book-category" data-coming-category="Leadership"><span>02</span><h3>Leadership</h3><p>Books for leading with wisdom, courage and service.</p><small>Titles coming soon ↗</small><img class="book-category-thumb" src="../assets/images/library/leadership.jpg" alt="Leadership book thumbnail"></button><button type="button" class="book-category" data-coming-category="Romance"><span>03</span><h3>Romance</h3><p>Stories of affection, devotion and love.</p><small>Titles coming soon ↗</small><img class="book-category-thumb" src="../assets/images/library/romance.jpg" alt="Romance book thumbnail"></button><button type="button" class="book-category" data-coming-category="Relationship"><span>04</span><h3>Relationship</h3><p>Guidance for building healthy connections.</p><small>Titles coming soon ↗</small><img class="book-category-thumb" src="../assets/images/library/relationship.jpg" alt="Friends together outdoors"></button><button type="button" class="book-category" data-coming-category="Marriage"><span>05</span><h3>Marriage</h3><p>Resources for understanding and strengthening marriage.</p><small>Titles coming soon ↗</small><img class="book-category-thumb" src="../assets/images/library/marriage.jpg" alt="Marriage book thumbnail"></button></div></section>
+<section id="fictionView" class="fiction-view" hidden aria-label="The Black Man's Jesus reader">
+ <div class="fiction-reader-progress" aria-hidden="true"><span data-reader-progress-fill></span></div>
+ <div class="fiction-reader-status" data-reader-status aria-live="polite">0% · preparing reading time</div>
+ <header class="fiction-reader-topbar" data-reader-topbar>
+  <button type="button" id="fictionPageBack" class="fiction-reader-back" data-reader-back aria-label="Back to book details">‹ Back to book</button>
+  <strong>THE BLACK MAN’S JESUS</strong>
+  <div class="fiction-reader-actions">
+   <button type="button" data-reader-settings aria-label="Reading settings">Aa</button>
+   <button type="button" data-reader-menu aria-label="More options">More</button>
+  </div>
+ </header>
+ <section class="fiction-reader-panel fiction-reader-settings" data-reader-settings-panel hidden aria-label="Reading settings">
+  <div class="fiction-reader-panel-head"><strong>Reading settings</strong><button type="button" data-reader-close aria-label="Close settings">×</button></div>
+  <span class="fiction-reader-label">Text size</span>
+  <div class="fiction-reader-font-controls"><button type="button" data-reader-font-decrease>A−</button><span data-reader-font-value>19 px</span><button type="button" data-reader-font-increase>A+</button></div>
+  <span class="fiction-reader-label">Theme</span>
+  <div class="fiction-reader-themes"><button type="button" data-reader-theme="paper">Paper</button><button type="button" data-reader-theme="sepia">Sepia</button><button type="button" data-reader-theme="night">Night</button></div>
+  <button type="button" class="fiction-reader-bookmark" data-reader-bookmark>☆ Save bookmark</button>
+ </section>
+ <section class="fiction-reader-panel fiction-reader-menu" data-reader-menu-panel hidden aria-label="More options">
+  <div class="fiction-reader-panel-head"><strong>More options</strong><button type="button" data-reader-close aria-label="Close menu">×</button></div>
+  <button type="button" class="fiction-reader-search-open" data-reader-search-open>⌕ Search in this book</button>
+ </section>
+ <section class="fiction-reader-panel fiction-reader-search" data-reader-search-panel hidden aria-label="Search in book">
+  <div class="fiction-reader-panel-head"><strong>Search this book</strong><button type="button" data-reader-close aria-label="Close search">×</button></div>
+  <input type="search" data-reader-search-input placeholder="Find a word or phrase…" aria-label="Find a word or phrase">
+  <div class="fiction-reader-search-controls"><button type="button" data-reader-search-prev>↑ Previous</button><span data-reader-search-count>0 results</span><button type="button" data-reader-search-next>Next ↓</button></div>
+  <p data-reader-search-status>Type a word to find it in the story.</p>
+ </section>
+ <div class="fiction-pdf-reader"><div class="fiction-pdf-pages" id="fictionPdfPages" aria-label="The Black Man's Jesus story"><p class="fiction-pdf-loading" id="fictionPdfStatus" role="status">Preparing the book reader…</p></div></div>
+</section>
+<section id="episodesView" class="episodes-view" hidden><section class="upcoming-episodes-panel" id="upcomingEpisodesPanel" aria-labelledby="upcomingEpisodesHeading"><div class="home-section-heading"><div><p class="home-section-kicker">ON THE HORIZON</p><h2 id="upcomingEpisodesHeading">Coming up</h2></div><span id="upcomingCount" class="upcoming-count">Loading…</span></div><div id="appUpcomingList" class="upcoming-episodes-list" aria-live="polite"><p class="loading">Checking the upcoming schedule…</p></div></section><div class="bible-head"><div><p class="eyebrow">PED-TALK ARCHIVE</p><h2>Every season.</h2><p class="bible-intro">Explore the conversations, season by season. New seasons will appear here as they are released.</p></div></div><div class="filters" id="archiveFilters" aria-label="Filter archived episodes"><button class="filter active" data-category="All">All</button><button class="filter" data-category="Relationships">Relationships</button><button class="filter" data-category="Friendship">Friendship</button><button class="filter" data-category="Leadership">Leadership</button><button class="filter" data-category="Love">Love</button></div><div id="archiveEpisodeGroups"><p class="loading">Preparing the season archive…</p></div></section><section id="savedEpisodesView" class="saved-episodes-view" hidden>
+ <div class="bible-head"><div><p class="eyebrow">YOUR LISTENING LIBRARY</p><h2>Saved episodes.</h2><p class="bible-intro">The conversations you’ve chosen to keep close.</p></div></div>
+ <div id="savedEpisodeGroups"><p class="loading">Your saved episodes will appear here.</p></div>
+</section>
+<section id="theShowView" class="the-show-view" hidden>
+ <header class="the-show-heading">
+  <p class="eyebrow">PED-TALK PODCAST · ANAGKAZO MEDIA</p>
+  <article class="the-show-real-card" aria-label="Real Conversations">
+   <img src="../assets/ped-talk-healing-story.jpg?v=showhero" alt="Two Black people sharing a thoughtful, supportive conversation" loading="lazy" decoding="async">
+   <div class="the-show-real-copy"><p class="eyebrow">PED-TALK · ANAGKAZO MEDIA</p><h3>Real conversations.<br><em>Brighter days.</em></h3><p>Honest voices. Meaningful stories. Conversations that help us grow.</p></div>
+  </article>
+  <p>Personal Education Daily — conversations, stories and resources that help people grow in faith, relationships and everyday life. A voice for healing, learning and a brighter day.</p>
+  <p class="the-show-descriptor">CHRISTIAN <span>·</span> BROADCASTING <span>·</span> MEDIA</p>
+ </header>
+ <section class="the-show-statistics" aria-label="PED-Talk podcast statistics">
+  <article><strong id="showMessageCount">—</strong><span>Published messages</span></article>
+  <article><strong id="showWeeklyRhythm">—</strong><span>Publishing rhythm</span></article>
+  <article><strong id="showStartYear">—</strong><span>Since</span></article>
+ </section>
+ <section class="anagkazo-watch-section" aria-label="What We're Watching and Loving">
+  <div class="anagkazo-watch-heading"><p class="eyebrow">ANAGKAZO SCREEN · FEATURED</p><h2>What We’re Watching</h2></div>
+  <video id="anagkazoShowCoverFlowVideo" class="anagkazo-coverflow-video" muted autoplay playsinline loop preload="metadata" aria-label="What We're Watching animated movie cover-flow carousel">
+   <source src="../assets/anagkazo-what-were-watching-coverflow.mp4" type="video/mp4">
+  </video>
+ </section>
+ 
+ <section class="the-show-story" aria-label="Anagkazo Media story">
+  <p class="eyebrow">THE HOUSE BEHIND THE VOICE</p><h3>ANAGKAZO<span>.</span></h3>
+  <p>Christian broadcasting and media created to share stories, strengthen lives and help people see a brighter day.</p>
+  <button type="button" class="the-show-book-cue" data-show-view="bible-library" aria-label="Open the Bible library"><span aria-hidden="true">▤</span><div><strong>Listen. Read. Grow.</strong><small>Podcast conversations, Scripture and a growing reading library.</small></div></button>
+ </section>
+</section>
+<section id="dwoopOverlay" class="dwoop-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="dwoopTitle">
+ <div class="dwoop-card-expanded" role="document"><button type="button" class="dwoop-close" id="dwoopClose" aria-label="Close player"><span aria-hidden="true">×</span></button><div class="gradient-shimmer-bar" aria-hidden="true"></div><p class="eyebrow" id="dwoopEyebrow">PED-TALK · COMING SOON</p><h2 id="dwoopTitle">Upcoming episodes</h2><p class="dwoop-intro" id="dwoopIntro">The next conversations are on their way.</p><div id="dwoopArtwork" class="dwoop-artwork"></div><div id="dwoopContent" class="dwoop-content"></div><p class="coming-soon-indicator">Releasing soon — stay tuned</p></div>
+</section>
+<section class="now-playing" id="nowPlaying" hidden role="dialog" aria-modal="true" aria-label="Now playing">
+  <div class="now-playing-backdrop" id="nowPlayingBackdrop" aria-hidden="true"></div>
+  <header class="now-playing-header spotify-player-header">
+    <button type="button" class="now-playing-close spotify-player-exit" id="nowPlayingClose" aria-label="Close player"><span aria-hidden="true">×</span></button>
+    <div class="now-playing-header-copy"><span>NOW PLAYING</span><strong>PED-TALK PODCAST</strong></div>
+  </header>
+  <main class="now-playing-main spotify-player-main">
+    <div class="now-playing-art-wrap"><img id="nowPlayingArtwork" class="now-playing-art" alt="Episode artwork"><div class="now-playing-art-glow" aria-hidden="true"></div></div>
+    <div class="now-playing-track-copy spotify-track-copy"><div><h2 id="nowPlayingTitle">Choose an episode</h2><p id="nowPlayingSubtitle">PED-TALK PODCAST</p></div><span class="spotify-player-mark" aria-hidden="true">●</span></div>
+    <div class="now-playing-timeline spotify-timeline"><input id="nowPlayingSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through episode"><div class="now-playing-time"><span id="nowPlayingElapsed">0:00</span><span id="nowPlayingDuration">0:00</span></div></div>
+    <div class="now-playing-controls spotify-podcast-controls" aria-label="Playback controls">
+      <button type="button" id="nowPlayingPreviousEpisode" class="now-playing-track-step" aria-label="Previous episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zM19 5v14L8 12z"/></svg></button>
+      <button type="button" id="nowPlayingPrevious" class="now-playing-skip spotify-skip" aria-label="Rewind 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 0 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 2 8 5l4 3z"/><text x="12" y="15.4" text-anchor="middle">15</text></svg></button>
+      <button type="button" id="nowPlayingToggle" class="now-playing-toggle" data-state="paused" aria-label="Play episode" aria-pressed="false"><span id="nowPlayingToggleIcon" aria-hidden="true"></span></button>
+      <button type="button" id="nowPlayingNext" class="now-playing-skip spotify-skip" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m12 2 4 3-4 3z"/><text x="12" y="15.4" text-anchor="middle">30</text></svg></button>
+      <button type="button" id="nowPlayingNextEpisode" class="now-playing-track-step" aria-label="Next episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="now-playing-extras" aria-label="Player options">
+      <button type="button" id="nowPlayingSpeed" class="now-playing-extra spotify-speed" aria-label="Playback speed">1×</button>
+      <button type="button" class="now-playing-extra" id="nowPlayingSleep">Sleep</button>
+      <button type="button" class="now-playing-extra" id="nowPlayingAboutButton">About</button>
+    </div>
+    <section class="now-playing-about" id="nowPlayingAbout" aria-labelledby="nowPlayingAboutHeading" tabindex="-1">
+      <h3 id="nowPlayingAboutHeading">About this episode</h3>
+      <p class="now-playing-about-meta" id="nowPlayingAboutMeta"></p>
+      <p id="nowPlayingAboutDescription">Episode details will appear here when available.</p>
+      <section class="now-playing-chapters" id="nowPlayingChapters" aria-labelledby="nowPlayingChaptersHeading">
+        <div class="now-playing-chapters-heading"><h4 id="nowPlayingChaptersHeading">Chapters</h4><span id="nowPlayingChapterCount">—</span></div>
+        <div id="nowPlayingChapterList" class="now-playing-chapter-list" role="list" aria-live="polite"></div>
+      </section>
+    </section>
+    <div class="now-playing-footer spotify-player-footer" hidden></div>
+  </main>
+</section>
+<audio id="pedtalkAudioEngine" preload="none" playsinline></audio>
+<section class="mini-player" id="miniPlayer" hidden aria-label="Audio player">
+ <button type="button" class="mini-player-open" id="miniPlayerOpen" aria-label="Open expanded player"><img id="miniPlayerArtwork" alt=""><span class="mini-player-copy"><strong id="miniPlayerTitle">PED-Talk episode</strong><small id="miniPlayerState">Ready to listen</small></span></button>
+ <div class="mini-player-progress" aria-hidden="true"><span id="miniPlayerProgress"></span></div>
+ <button type="button" class="mini-player-toggle" id="miniPlayerToggle" aria-label="Play episode"><span id="miniPlayerToggleIcon" aria-hidden="true">▶</span></button>
+</section>
+<section id="pedTalkWorldView" class="pedtalk-world-view" hidden aria-label="Anagkazo World">
+  <div class="world-stage" id="worldStage">
+    <video id="pedTalkWorldVideo" class="world-transition-video" muted autoplay playsinline loop preload="auto" aria-label="Anagkazo world cinematic background">
+      <source src="../assets/anagkazo-world-transition.mp4" type="video/mp4">
+    </video>
+    <div class="world-cinema-hint" id="worldCinemaHint" aria-live="polite" hidden><span class="world-cinema-hint__pulse" aria-hidden="true"></span><span>SWIPE THE GLOBE TO ENTER CINEMA</span></div>
+<div class="world-screen-shade" aria-hidden="true"></div>
+    <div class="world-topline"><span class="world-live-dot"></span><span>ANAGKAZO · OUR WORLD</span></div>
+    <div class="world-comment-zones" id="worldCommentZones" aria-live="polite" aria-label="Voices from around the world">
+      <article class="world-voices world-africa-comments world-comment-zone" data-zone="0"><span class="world-voices-kicker">A VOICE FROM THE WORLD</span><p class="world-africa-quote"></p><small class="world-africa-source"></small></article>
+      <article class="world-voices world-africa-comments world-comment-zone" data-zone="1"><span class="world-voices-kicker">A VOICE FROM THE WORLD</span><p class="world-africa-quote"></p><small class="world-africa-source"></small></article>
+      <article class="world-voices world-africa-comments world-comment-zone" data-zone="2"><span class="world-voices-kicker">A VOICE FROM THE WORLD</span><p class="world-africa-quote"></p><small class="world-africa-source"></small></article>
+      <article class="world-voices world-africa-comments world-comment-zone" data-zone="3"><span class="world-voices-kicker">A VOICE FROM THE WORLD</span><p class="world-africa-quote"></p><small class="world-africa-source"></small></article>
+      <article class="world-voices world-africa-comments world-comment-zone" data-zone="4"><span class="world-voices-kicker">A VOICE FROM THE WORLD</span><p class="world-africa-quote"></p><small class="world-africa-source"></small></article>
+    </div>
+    <div class="world-bottom-actions">
+      <button type="button" class="world-post-button" id="worldPostOpen">Post to the World</button>
+</div>
+  </div>
+  <section class="world-cinema-view" id="worldCinemaView" hidden aria-label="Anagkazo Cinema Hub">
+    <div class="cinema-hub-host">
+      <main class="cinema-hub" aria-label="Anagkazo Cinema">
+        <section class="cinema-hub__hero" aria-label="Featured cinema">
+          <div class="cinema-hub__hero-media">
+            <video id="anagkazoCoverFlowVideo" class="cinema-hub__hero-video" muted autoplay playsinline loop preload="auto" aria-label="Anagkazo Cinema featured carousel">
+              <source src="../assets/anagkazo-what-were-watching-coverflow.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="cinema-hub__hero-shade" aria-hidden="true"></div>
+          <div class="cinema-hub__hero-content">
+            <h1>What We’re Watching</h1>
+            <div class="cinema-hub__actions">
+              <button class="cinema-hub__primary-button" id="cinemaPlayButton" type="button"><span aria-hidden="true">▶</span> Play preview</button>
+            </div>
+          </div>
+        </section>
+        <div class="cinema-hub__content">
+          <section class="cinema-hub__rail" aria-label="Cinema Originals">
+            <div class="cinema-hub__rail-heading"><div><h2>Cinema Originals</h2></div></div>
+            <div class="cinema-originals-grid" aria-label="Anagkazo Media productions in development">
+              <article class="cinema-original-card cinema-original-card--black-jesus"><div class="cinema-original-card__art" aria-hidden="true"></div><div class="cinema-original-card__copy"><h3>The Black Man’s Jesus</h3></div></article>
+              <article class="cinema-original-card cinema-original-card--in-love"><div class="cinema-original-card__art" aria-hidden="true"></div><div class="cinema-original-card__copy"><h3>In Love</h3></div></article>
+              <article class="cinema-original-card cinema-original-card--oluno"><div class="cinema-original-card__art" aria-hidden="true"></div><div class="cinema-original-card__copy"><h3>Oluno’s Revenge</h3></div></article>
+            </div>
+          </section>
+          <section class="cinema-hub__rail cinema-review-rail" aria-label="PED-Talk Cinema Reviews">
+            <div class="cinema-hub__rail-heading"><div><h2>Movie Reviews &amp; Spotlights</h2></div></div>
+            <div class="cinema-review-grid" id="cinemaReviewGrid" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+      <div class="cinema-hub__top-controls"><span>ANAGKAZO MEDIA</span><button type="button" id="worldBackButton" aria-label="Return to World">← World</button></div>
+    </div>
+  </section>
+  
+</section>
+<section class="world-post-panel world-post-sheet-backdrop" id="worldPostPanel" hidden role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="worldPostTitle">
+ <div class="world-post-sheet" role="document">
+  <button type="button" class="world-post-handle" id="worldPostHandle" aria-label="Close post composer"></button>
+  <header class="world-post-sheet-header" id="worldPostHeader">
+   <div class="world-post-title-wrap"><p class="world-post-kicker">YOUR VOICE · OUR WORLD</p><h2 id="worldPostTitle">Remain Unknown</h2></div>
+   <button type="button" class="world-anonymous-switch" id="worldAnonymousSwitch" role="switch" aria-checked="true" aria-label="Anonymous posting is on"><span aria-hidden="true"></span></button>
+  </header>
+  <div class="world-post-thread" id="worldPostThread" aria-live="polite" aria-relevant="additions text" aria-label="World conversation"><p class="world-post-loading">Loading the conversation…</p></div>
+  <div class="world-post-presence" id="worldPostPresence" aria-live="polite"><div class="world-post-presence-avatars" id="worldPostPresenceAvatars"><span class="world-post-presence-avatar">?</span><span class="world-post-presence-avatar">A</span></div><span>typing...</span></div>
+  <form class="world-post-composer" id="worldPostForm">
+   <span class="world-post-composer-avatar is-anonymous" id="worldPostComposerAvatar" aria-hidden="true">?</span>
+   <label class="world-post-sr-only" for="worldPostMessage">Write a message for the World</label>
+   <textarea id="worldPostMessage" name="message" maxlength="280" rows="1" placeholder="Share encouragement, a testimony or respectful feedback…" required></textarea>
+   <button type="submit" class="world-post-send" id="worldPostSubmit" aria-label="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </form>
+  <p class="world-post-status" id="worldPostStatus" role="status" aria-live="polite"></p>
+ </div>
+</section>
+<nav class="bottom-nav" aria-label="Main navigation" data-surface="light" style="display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important">
+<button type="button" class="selected" data-view="home" data-active="true" aria-current="page" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small class="bottom-nav-label">Home</small></button>
+<button type="button" data-view="world" data-active="false" aria-label="World"><svg class="world-nav-icon globe-start" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.2-4.2 5.9-4.2 9s1.2 5.8 4.2 9M12 3c3 3.2 4.2 5.9 4.2 9s-1.2 5.8-4.2 9"/></svg><img class="world-nav-curve" src="../assets/world-curve-mark.svg" alt="" aria-hidden="true"><small class="bottom-nav-label">World</small></button>
+<button type="button" data-view="status" data-active="false" aria-label="Status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 16v-4m4 4V7m4 9v-7"/></svg><small class="bottom-nav-label">Status</small></button>
+</nav><section id="hopeModal" class="hope-modal" data-presentation="expanded" hidden role="dialog" aria-modal="true" aria-labelledby="hopeModalTitle"><div class="hope-modal-panel"><h2 id="hopeModalTitle" tabindex="-1">Gift of Hope.</h2><div class="hope-modal-devotional" id="modalGiftDevotional" aria-live="polite" aria-atomic="true"><span class="verse-label" id="modalGiftVerseLabel">TODAY'S SCRIPTURE</span><blockquote id="modalGiftVerse">“For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.”</blockquote><p id="modalGiftReference">John 3:16 · World English Bible</p></div><div class="hope-actions"><button type="button" id="hopeLike" aria-pressed="false">♡ <span>Like</span></button><button type="button" id="hopeCommentToggle" aria-expanded="false">☷ <span>Comment</span></button><button type="button" id="hopeShare">↗ <span>Share</span></button></div><div id="hopeComments" class="hope-comments" hidden><h3>Join the conversation</h3><div id="hopeCommentList"></div><form id="hopeCommentForm"><textarea id="hopeCommentInput" rows="3" maxlength="500" placeholder="Write a thoughtful comment…"></textarea><button type="submit">Post comment</button></form><p class="hope-local-note">Comments are saved on this device.</p></div></div></section>
+<section id="appSettingsModal" class="app-settings-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="appSettingsTitle"><div class="app-settings-panel"><div class="settings-heading"><div><p class="eyebrow">YOUR PED-TALK EXPERIENCE</p><h2 id="appSettingsTitle">App settings</h2><p>Make the app feel right on your device.</p></div><div class="settings-heading-actions"><button type="button" id="settingsHome" class="settings-home" aria-label="Go to Home">⌂ <span>Home</span></button></div></div><section class="settings-section"><h3>Appearance</h3><p>Follow your phone or choose a look.</p><div class="theme-options" role="group" aria-label="App appearance"><button type="button" data-app-theme="system" aria-pressed="true"><span class="theme-symbol">◐</span><strong>System</strong><small>Match phone</small></button><button type="button" data-app-theme="light" aria-pressed="false"><span class="theme-symbol">☼</span><strong>Light</strong><small>Bright mode</small></button><button type="button" data-app-theme="dark" aria-pressed="false"><span class="theme-symbol">☾</span><strong>Dark</strong><small>Low light</small></button></div></section><section class="settings-section" id="languageSettings"><h3>Language</h3><p>Choose the language used across PED-Talk.</p><label class="settings-language-label" for="appLanguageSelect">App language</label><select id="appLanguageSelect" class="settings-language-select"><option value="en-GB">English (UK)</option></select></section><section class="settings-section account-settings-section" aria-labelledby="accountSettingsHeading">
+<h3 id="accountSettingsHeading">Account</h3>
+<p>Sign in or create a PED-Talk account using your email address.</p>
+<div id="accountSignedOut" class="account-signed-out">
+ <div class="account-auth-tabs" role="group" aria-label="Account access">
+  <button type="button" data-account-mode="signin" aria-pressed="true">Sign in</button>
+  <button type="button" data-account-mode="signup" aria-pressed="false">Create account</button>
+ </div>
+ <form id="accountAuthForm" class="account-auth-form">
+  <div id="accountDisplayNameField" hidden><label for="accountDisplayName">Name (optional)</label><input id="accountDisplayName" name="displayName" type="text" autocomplete="name" maxlength="80" placeholder="Your name"></div>
+  <label for="accountEmail">Email address</label><input id="accountEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+  <label for="accountPassword">Password</label><input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
+  <button type="submit" id="accountAuthSubmit" class="account-auth-submit">Sign in</button>
+ </form>
+</div>
+<div id="accountSignedIn" class="account-signed-in" hidden><span><strong>You’re signed in</strong><small id="accountSignedInEmail"></small></span><button type="button" id="accountSignOut">Sign out</button></div>
+<p id="accountAuthNotice" class="account-auth-notice" role="status" aria-live="polite"></p>
+</section>
+<button type="button" id="subscriptionEntry" class="subscription-entry" aria-label="View subscription information"><span class="subscription-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" pathLength="100"/><circle class="subscription-ring-progress" cx="32" cy="32" r="27" pathLength="100"/><text x="32" y="39" text-anchor="middle">$</text></svg></span><span class="subscription-copy"><strong>Subscriptions</strong><small>Support the conversations. Unlock more as we grow.</small></span><span class="subscription-arrow">→</span></button><p id="subscriptionNotice" class="subscription-notice" hidden></p><section class="settings-legal-section"><h3>Privacy &amp; Legal</h3><p>Read how PED-Talk handles personal information.</p><div class="settings-privacy-link"><a href="./privacy.html">Privacy Policy <span>Working draft · Version 1.0</span></a></div></section><p class="settings-footnote">Your appearance preference is saved on this device.</p></div></section><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../service-worker.js",{scope:"../"}).catch(error=>console.warn("PED-Talk offline support could not start",error)));</script><script src="./app.js?v=212" defer></script>
+<script src="./player-overhaul.js?v=1" defer></script>
+<script src="./home-experience.js?v=14" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
+<script src="./gear-picker.js?v=28" defer></script>
+<script src="./level-progression.js?v=9" defer></script>
+<script type="module" src="./account-auth.js?v=3"></script>
+<script src="./book-page.js?v=23" defer></script>
+<script src="./world-comment-schedule.js?v=1" defer></script><script src="./ped-talk-world.js?v=14" defer></script><script src="./world-post-globe-feed.js?v=3" defer></script><script src="./cinema-hub.js?v=1" defer></script><script src="./cinema-reviews.js?v=2" defer></script>
+
+
+<script>
+(()=>{const qs=new URLSearchParams(location.search);const forced=qs.get('splash');if(forced==='light'||forced==='dark')window.__PED_SPLASH_OVERRIDE__=forced;
+})();
+</script>
+<section class="ped-onboarding" id="pedOnboarding" hidden role="dialog" aria-modal="true" aria-labelledby="pedOnboardingTitle"><div class="ped-onboarding-card"><div class="ped-onboarding-brand"><img src="../icons/ped-talk-icon.svg" alt=""><span>PED-TALK<small>ANAGKAZO MEDIA</small></span></div><div class="ped-onboarding-progress"><span class="active"></span><span></span><span></span></div><p class="eyebrow">WELCOME TO A BRIGHTER DAY</p><h1 id="pedOnboardingTitle">Let's make this yours.</h1><p class="ped-onboarding-intro">A few details will help us make your PED-Talk experience feel personal.</p><form id="pedOnboardingForm" novalidate><div class="ped-onboarding-step" data-onboarding-step="0"><label for="pedUserName">What should we call you?</label><input id="pedUserName" name="name" type="text" autocomplete="given-name" maxlength="50" placeholder="Your name" required><button type="button" class="ped-onboarding-next" data-onboarding-next>Continue <span aria-hidden="true">→</span></button></div><div class="ped-onboarding-step" data-onboarding-step="1" hidden><label for="pedUserAge">How old are you?</label><input id="pedUserAge" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="Your age" required><p class="ped-onboarding-note">We use your age to help keep the experience appropriate. You can update it in Settings.</p><button type="button" class="ped-onboarding-next" data-onboarding-next>Continue <span aria-hidden="true">→</span></button></div><div class="ped-onboarding-step" data-onboarding-step="2" hidden><label for="pedOnboardingLanguage">Choose your language</label><select id="pedOnboardingLanguage" name="language" required><option value="en-GB" selected>English (UK)</option></select><p class="ped-onboarding-note">You can change this later in Settings.</p><button type="submit" class="ped-onboarding-next">Enter PED-Talk <span aria-hidden="true">→</span></button></div><p class="ped-onboarding-error" id="pedOnboardingError" role="alert" hidden></p></form><p class="ped-onboarding-privacy">Your details stay on this device for this version of PED-Talk.</p></div></section><script src="./home-experience.js?v=6" defer></script>
+<script src="./world-post-sheet.js?v=7" defer></script>
+<div id="levelUnlockToast" role="status" aria-live="polite" hidden><strong>Level 1 unlocked</strong>Your listening journey continues.</div>
+<section class="ped-streak-backdrop" id="pedStreakStudio" hidden aria-hidden="true"><div class="ped-streak-dialog" role="dialog" aria-modal="true" aria-labelledby="pedStreakTitle" tabindex="-1"><button class="ped-streak-close" id="pedStreakClose" type="button" aria-label="Close streak progress">×</button><div class="ped-streak-heading"><img id="pedStreakHeroImage" src="./assets/user-streak-flame.jpg" alt="Keep the Spark flame badge"><div><p class="ped-streak-eyebrow">YOUR LISTENER JOURNEY</p><h2 id="pedStreakTitle">Keep the Spark</h2><p class="ped-streak-subtitle">Every day you show up, the spark grows.</p></div></div><div class="ped-streak-count"><strong id="pedStreakCount">0</strong><span>day streak</span><small id="pedStreakStatus">Your listening streak will grow as daily listening is recorded on this device.</small></div><h3>This week</h3><div class="ped-streak-week" id="pedStreakWeek" aria-label="Monday to Sunday streak progress"></div><div class="ped-streak-badges"><h3>Your badge</h3><div class="ped-streak-badge-preview"><img id="pedStreakBadgePreview" src="./assets/user-streak-flame.jpg" alt="Current personal streak badge"><div><strong>Keep the Spark</strong><small>Personal profile badge</small></div></div><div class="ped-streak-actions"><label class="ped-streak-upload" for="pedStreakUpload">Change badge image</label><input id="pedStreakUpload" type="file" accept="image/*" hidden><button type="button" id="pedStreakResetBadge">Restore default</button></div><p class="ped-streak-note" id="pedStreakNote" role="status" aria-live="polite">Your progress is stored on this device.</p></div></div></section>
+<script src="./profile-streak.js?v=1" defer></script>
+</body></html>

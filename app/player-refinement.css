@@ -1,0 +1,448 @@
+/* PED-Talk player refinement: balanced transport, quiet closure, and composed light surfaces. */
+.now-playing .spotify-podcast-controls {
+  display: grid;
+  grid-template-columns: 42px 48px 62px 48px;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  column-gap: clamp(12px, 3.6vw, 20px);
+  width: 100%;
+  max-width: 300px;
+  margin: 6px auto 24px;
+}
+.now-playing .spotify-speed {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  background: rgba(255,255,255,.055);
+  color: #dce9e1;
+  font-size: 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.now-playing .spotify-skip {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 50%;
+  background: rgba(255,255,255,.045);
+  color: #edf5ef;
+  line-height: 1;
+}
+.now-playing .spotify-skip span { font-size: 22px; line-height: .9; }
+.now-playing .spotify-skip small { margin-top: 1px; font-size: 9px; font-weight: 800; line-height: 1; }
+.now-playing .spotify-podcast-controls .now-playing-toggle {
+  width: 62px;
+  height: 62px;
+  margin: 0;
+  justify-self: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,.20);
+}
+.now-playing .spotify-player-exit {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 999px;
+  background: rgba(255,255,255,.055);
+  color: #dce9e1;
+}
+.now-playing .spotify-speed:focus-visible,
+.now-playing .spotify-skip:focus-visible,
+.now-playing .now-playing-toggle:focus-visible,
+.now-playing .spotify-player-exit:focus-visible {
+  outline: 3px solid #00e676;
+  outline-offset: 3px;
+}
+@media (max-width: 360px) {
+  .now-playing .spotify-podcast-controls { column-gap: 10px; max-width: 270px; }
+  .now-playing .spotify-skip { width: 44px; height: 44px; }
+  .now-playing .spotify-podcast-controls .now-playing-toggle { width: 58px; height: 58px; }
+}
+
+/* Light mode uses clear neutral surfaces; emerald remains an action accent. */
+html[data-theme="light"] .home-experience {
+  --home-ink: #14251b;
+  --home-muted: #56685d;
+  --home-card: #ffffff;
+  --home-card-2: #f3f7f4;
+  --home-line: rgba(20, 48, 31, .13);
+  --home-accent: #087b4a;
+}
+html[data-theme="light"] .home-continue-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f7f3 100%);
+  border-color: rgba(20, 48, 31, .13);
+  box-shadow: 0 7px 22px rgba(18, 38, 25, .075);
+}
+html[data-theme="light"] .home-episode-row,
+html[data-theme="light"] .home-explore-card,
+html[data-theme="light"] .home-featured-card {
+  background: #ffffff;
+  border-color: rgba(20, 48, 31, .13);
+  box-shadow: 0 4px 14px rgba(18, 38, 25, .055);
+}
+html[data-theme="light"] .home-episode-copy strong,
+html[data-theme="light"] .home-continue-copy h2 { color: #14251b; }
+html[data-theme="light"] .home-episode-copy small,
+html[data-theme="light"] .home-continue-copy p { color: #56685d; }
+html[data-theme="light"] .mini-player {
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(20,48,31,.14);
+  box-shadow: 0 8px 24px rgba(18,38,25,.12);
+  color: #14251b;
+}
+html[data-theme="light"] .mini-player-copy strong,
+html[data-theme="light"] .mini-player-title { color: #14251b; }
+html[data-theme="light"] .mini-player-copy small,
+html[data-theme="light"] .mini-player-state { color: #56685d; }
+html[data-theme="light"] .mini-player-toggle {
+  background: #087b4a;
+  color: #ffffff;
+  box-shadow: none;
+}
+/* The continue-listening surface has a legacy transparent !important rule; compose it explicitly in light mode. */
+html[data-theme="light"] #homeView .home-continue-card {
+  background: linear-gradient(135deg, #ffffff 0%, #edf5ef 100%) !important;
+  border: 1px solid rgba(20, 48, 31, .14) !important;
+  box-shadow: 0 7px 20px rgba(18, 38, 25, .075) !important;
+}
+
+/* Home + player composition pass: preserve the PED-Talk visual identity. */
+#homeView .home-upcoming-section,
+#homeView .home-explore { display: none !important; }
+
+#homeView .home-episode-list { display: grid; gap: 12px; }
+#homeView .home-episode-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 92px;
+  padding: 12px 14px;
+  border: 1px solid var(--home-card-border, rgba(20,48,31,.12));
+  border-radius: 20px;
+  background: var(--home-card-surface, #fff);
+  box-shadow: var(--home-card-shadow, 0 5px 18px rgba(18,38,25,.055));
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+#homeView .home-episode-open {
+  display: grid;
+  grid-template-columns: 72px minmax(0,1fr);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+#homeView .home-episode-cover,
+#homeView .home-episode-cover img { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; }
+#homeView .home-episode-copy { display: grid; gap: 6px; min-width: 0; }
+#homeView .home-episode-copy strong { color: var(--home-card-title, #10251a); font-size: 15px; line-height: 1.25; font-weight: 750; text-wrap: pretty; }
+#homeView .home-episode-copy small { color: var(--home-card-meta, #64736a); font-size: 12px; line-height: 1.4; }
+#homeView .home-save-button {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--home-card-border, rgba(20,48,31,.12));
+  background: transparent; color: var(--home-card-meta, #64736a); font-size: 21px;
+}
+#homeView .home-episode-row:focus-within { outline: 2px solid #00a85a; outline-offset: 3px; }
+#homeView .home-episode-open:focus-visible,
+#homeView .home-save-button:focus-visible { outline: 2px solid #00a85a; outline-offset: 3px; border-radius: 12px; }
+html[data-theme="light"] #homeView .home-episode-row {
+  --home-card-surface: #ffffff;
+  --home-card-border: rgba(16,37,26,.12);
+  --home-card-shadow: 0 5px 18px rgba(16,37,26,.055);
+  --home-card-title: #10251a;
+  --home-card-meta: #64736a;
+}
+html[data-theme="dark"] #homeView .home-episode-row {
+  --home-card-surface: #0b1712;
+  --home-card-border: rgba(213,235,221,.12);
+  --home-card-shadow: 0 8px 22px rgba(0,0,0,.22);
+  --home-card-title: #f1f7f3;
+  --home-card-meta: #a8b9ae;
+}
+#homeView .home-row-play { display: none !important; }
+
+/* A single visual language for the primary playback action. */
+.now-playing .spotify-player-main { width: min(100%, 560px); margin-inline: auto; }
+.now-playing .now-playing-art-wrap { width: min(76vw, 390px); margin: 0 auto clamp(22px,4vh,38px); }
+.now-playing .now-playing-art { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 26px; box-shadow: 0 18px 48px rgba(0,0,0,.24); }
+.now-playing .spotify-track-copy { align-items: center; gap: 14px; margin-bottom: 24px; }
+.now-playing .spotify-track-copy h2 { font-size: clamp(23px,5.5vw,30px); line-height: 1.12; letter-spacing: -.035em; }
+.now-playing .spotify-timeline { margin-bottom: clamp(28px,5vh,42px); }
+.now-playing .spotify-podcast-controls {
+  grid-template-columns: 48px 58px 78px 58px;
+  max-width: 330px;
+  column-gap: clamp(12px,3.2vw,22px);
+  margin: 0 auto clamp(28px,5vh,42px);
+}
+.now-playing .spotify-speed { width: 46px; height: 46px; min-height: 46px; border-radius: 15px; font-size: 13px; }
+.now-playing .spotify-skip { width: 56px; height: 56px; border-radius: 50%; }
+.now-playing .spotify-skip span { font-size: 25px; }
+.now-playing .spotify-podcast-controls .now-playing-toggle {
+  display: grid; place-items: center; width: 78px; height: 78px; min-width: 78px; min-height: 78px;
+  padding: 0; border: 0; border-radius: 50%; background: linear-gradient(145deg,#ffffff 0%,#e8f4ec 100%);
+  color: #07170e; box-shadow: 0 10px 28px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.95);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.now-playing .now-playing-toggle:active { transform: scale(.94); }
+.now-playing .now-playing-toggle span { display: grid; place-items: center; width: 100%; height: 100%; }
+.now-playing .now-playing-toggle svg { display: block; width: 29px; height: 29px; }
+.now-playing .spotify-player-exit { min-width: 180px; min-height: 48px; justify-content: center; gap: 10px; margin-inline: auto; }
+@media (max-width: 380px) {
+  .now-playing .now-playing-art-wrap { width: min(70vw, 320px); }
+  .now-playing .spotify-podcast-controls { grid-template-columns: 42px 50px 70px 50px; column-gap: 10px; }
+  .now-playing .spotify-podcast-controls .now-playing-toggle { width: 70px; height: 70px; min-width: 70px; min-height: 70px; }
+  .now-playing .spotify-skip { width: 48px; height: 48px; }
+}
+html[data-theme="light"] .now-playing {
+  --player-surface: #f5f8f6;
+  --player-text: #10251a;
+  --player-muted: #607168;
+  background: var(--player-surface); color: var(--player-text);
+}
+html[data-theme="light"] .now-playing .now-playing-header-copy,
+html[data-theme="light"] .now-playing .spotify-track-copy h2 { color: var(--player-text); }
+html[data-theme="light"] .now-playing .now-playing-header-copy strong,
+html[data-theme="light"] .now-playing .spotify-track-copy p,
+html[data-theme="light"] .now-playing .now-playing-time { color: var(--player-muted); }
+html[data-theme="light"] .now-playing .spotify-speed,
+html[data-theme="light"] .now-playing .spotify-skip,
+html[data-theme="light"] .now-playing .spotify-player-exit {
+  background: #ffffff; border-color: rgba(16,37,26,.13); color: #183326;
+  box-shadow: 0 4px 14px rgba(16,37,26,.07);
+}
+html[data-theme="light"] .now-playing .now-playing-toggle { background: linear-gradient(145deg,#063d25,#087b48); color: #ffffff; }
+html[data-theme="dark"] .now-playing .now-playing-toggle { background: linear-gradient(145deg,#ffffff,#e8f4ec); color: #07170e; }
+@media (max-width: 360px) {
+  .now-playing .spotify-podcast-controls {
+    grid-template-columns: 40px 44px 64px 44px;
+    column-gap: 8px;
+    width: min(100%, 224px);
+    max-width: 224px;
+  }
+  .now-playing .spotify-speed { width: 40px; height: 42px; min-height: 42px; }
+  .now-playing .spotify-skip { width: 44px; height: 44px; }
+  .now-playing .spotify-podcast-controls .now-playing-toggle { width: 64px; height: 64px; min-width: 64px; min-height: 64px; }
+}
+
+/* PED-Talk player: fixed, viewport-locked composition and immediate dismissal */
+#nowPlaying.now-playing {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: pan-x pan-y;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+#nowPlaying.now-playing::-webkit-scrollbar,
+#nowPlaying .spotify-player-main::-webkit-scrollbar { display:none !important; width:0 !important; height:0 !important; }
+#nowPlaying .spotify-player-header {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  min-height: 54px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  z-index: 5;
+}
+#nowPlaying .now-playing-close.spotify-player-exit {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+  box-shadow: none !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  z-index: 8;
+}
+#nowPlaying .spotify-player-header .now-playing-header-copy { margin: 0 auto !important; text-align: center !important; }
+#nowPlaying .spotify-player-main {
+  width: min(100%, 560px) !important;
+  max-width: 560px !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: clamp(12px, 2.5vh, 28px) 0 !important;
+  display: grid !important;
+  grid-template-rows: minmax(0,1fr) auto auto auto minmax(12px,.22fr) !important;
+  align-content: stretch !important;
+  justify-items: center !important;
+  gap: clamp(12px,2.4vh,24px) !important;
+  overflow: hidden !important;
+}
+#nowPlaying .now-playing-art-wrap { width: min(100%, min(48vh, 430px)) !important; max-width: 430px !important; max-height: 100% !important; aspect-ratio: 1 !important; justify-self: center !important; align-self: center !important; }
+#nowPlaying .now-playing-art { width:100% !important; height:100% !important; object-fit:cover !important; }
+#nowPlaying .spotify-track-copy,
+#nowPlaying .spotify-timeline { width:100% !important; max-width:100% !important; margin-inline:auto !important; }
+#nowPlaying .spotify-podcast-controls {
+  width: min(100%, 420px) !important;
+  max-width: 420px !important;
+  margin-inline: auto !important;
+  justify-self: center !important;
+  display: grid !important;
+  grid-template-columns: 56px 56px 88px 56px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  justify-items: center !important;
+  column-gap: clamp(12px,3vw,28px) !important;
+}
+#nowPlaying .spotify-podcast-controls .now-playing-toggle {
+  grid-column: 3 !important;
+  justify-self: center !important;
+  align-self: center !important;
+  width: 88px !important;
+  height: 88px !important;
+  min-width: 88px !important;
+  min-height: 88px !important;
+  border: 1px solid rgba(0,0,0,.08) !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  color: #07110d !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22) !important;
+  display: grid !important;
+  place-items: center !important;
+}
+#nowPlaying .spotify-podcast-controls .now-playing-toggle svg { display:block; width:28px; height:28px; }
+#nowPlaying .spotify-podcast-controls .now-playing-toggle span { color:#07110d !important; font-size:28px !important; line-height:1 !important; }
+#nowPlaying .spotify-player-footer { display:none !important; }
+#nowPlaying[hidden] { display:none !important; }
+#dwoopOverlay[hidden] { display:none !important; }
+body.now-playing-open { overflow:hidden !important; overscroll-behavior:none !important; }
+@media (max-width: 480px) {
+  #nowPlaying.now-playing { padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); }
+  #nowPlaying .spotify-player-main { grid-template-rows:minmax(0,1fr) auto auto auto minmax(8px,.12fr) !important; gap:clamp(10px,2vh,18px) !important; }
+  #nowPlaying .now-playing-art-wrap { width:min(100%, min(40vh, 360px)) !important; }
+  #nowPlaying .spotify-podcast-controls { grid-template-columns:48px 48px 76px 48px !important; column-gap:clamp(10px,3.4vw,18px) !important; }
+  #nowPlaying .spotify-podcast-controls .now-playing-toggle { width:76px !important; height:76px !important; min-width:76px !important; min-height:76px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nowPlaying, #nowPlaying *, #dwoopOverlay, #dwoopOverlay * { animation:none !important; transition:none !important; }
+}
+
+/* Final player alignment: centre the primary control independently of side controls. */
+html:has(#nowPlaying:not([hidden])),
+body.now-playing-open { overflow:hidden !important; height:100% !important; overscroll-behavior:none !important; }
+#nowPlaying.now-playing { overflow:clip !important; touch-action:none !important; }
+#nowPlaying .spotify-player-main { overflow:clip !important; }
+#nowPlaying .spotify-podcast-controls {
+  position:relative !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr) !important;
+  align-items:center !important;
+  justify-items:stretch !important;
+  width:min(100%,420px) !important;
+  margin-inline:auto !important;
+}
+#nowPlaying .player-controls-side { display:flex !important; align-items:center !important; gap:clamp(8px,2vw,16px) !important; min-width:0 !important; }
+#nowPlaying .player-controls-left { grid-column:1 !important; justify-content:flex-end !important; }
+#nowPlaying .player-controls-right { grid-column:3 !important; justify-content:flex-start !important; }
+#nowPlaying .spotify-podcast-controls .now-playing-toggle { grid-column:2 !important; justify-self:center !important; position:relative !important; left:auto !important; transform:none !important; }
+#nowPlaying .spotify-podcast-controls .spotify-speed,
+#nowPlaying .spotify-podcast-controls .spotify-skip { flex:0 0 auto !important; }
+@media(max-width:480px) {
+  #nowPlaying .spotify-podcast-controls { grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr) !important; }
+  #nowPlaying .player-controls-side { gap:clamp(6px,2vw,10px) !important; }
+}
+#nowPlaying.now-playing { touch-action:auto !important; }
+#nowPlaying .spotify-player-main { touch-action:auto !important; }
+#nowPlaying .now-playing-timeline input { touch-action:pan-x !important; }
+#nowPlaying .spotify-podcast-controls {
+  width:min(100vw,420px) !important;
+  max-width:min(100vw,420px) !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+}
+#nowPlaying .spotify-podcast-controls {
+  position:relative !important;
+  left:auto !important;
+  transform:none !important;
+  width:100% !important;
+  max-width:420px !important;
+  box-sizing:border-box !important;
+  justify-self:center !important;
+  margin-inline:auto !important;
+}
+#nowPlaying .spotify-podcast-controls {
+  width:max-content !important;
+  max-width:100% !important;
+  justify-self:center !important;
+  margin-inline:auto !important;
+}
+#nowPlaying .spotify-podcast-controls { transform:translateX(8px) !important; }
+#nowPlaying .spotify-podcast-controls { transform:none !important; }
+@media (min-width:381px) and (max-width:430px) {
+  #nowPlaying .spotify-podcast-controls { transform:translateX(8px) !important; }
+}
+
+/* Final player composition — takes precedence over the earlier prototype grid. */
+#nowPlaying{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-x!important;}
+#nowPlaying .now-playing-backdrop{inset:0!important;transform:none!important;max-width:100%!important;max-height:100%!important;}
+#nowPlaying .now-playing-header{width:100%!important;max-width:500px!important;grid-template-columns:44px minmax(0,1fr) 44px!important;flex:0 0 44px!important;margin:0 auto!important;}
+#nowPlaying .now-playing-close{width:44px!important;height:44px!important;min-width:44px!important;}
+#nowPlaying .now-playing-main{width:100%!important;max-width:500px!important;min-width:0!important;min-height:0!important;max-height:calc(100dvh - 66px)!important;margin:0 auto!important;padding:clamp(6px,1.5dvh,14px) 0 0!important;display:grid!important;grid-template-rows:minmax(0,1fr) auto auto auto!important;align-content:stretch!important;justify-items:stretch!important;gap:clamp(8px,1.6dvh,14px)!important;overflow:hidden!important;}
+#nowPlaying .now-playing-art-wrap{width:min(68vw,36dvh,350px)!important;max-width:100%!important;max-height:36dvh!important;height:auto!important;aspect-ratio:1!important;margin:auto!important;justify-self:center!important;align-self:center!important;}
+#nowPlaying .now-playing-art{width:100%!important;height:100%!important;object-fit:cover!important;}
+#nowPlaying .spotify-track-copy,#nowPlaying .spotify-timeline{width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:auto!important;}
+#nowPlaying .spotify-podcast-controls{width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)!important;justify-content:stretch!important;align-items:center!important;justify-items:center!important;column-gap:8px!important;}
+#nowPlaying .player-controls-side{display:flex!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important;}
+#nowPlaying .player-controls-left{justify-content:flex-end!important;}
+#nowPlaying .player-controls-right{justify-content:flex-start!important;}
+#nowPlaying .spotify-speed{width:40px!important;min-width:40px!important;height:44px!important;flex:0 0 40px!important;}
+#nowPlaying .now-playing-skip{width:44px!important;min-width:44px!important;height:44px!important;flex:0 0 44px!important;}
+#nowPlaying .spotify-podcast-controls .now-playing-toggle{grid-column:2!important;justify-self:center!important;align-self:center!important;width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;border-radius:50%!important;background:#fff!important;color:#07110d!important;box-shadow:0 8px 24px rgba(0,0,0,.24)!important;}
+#nowPlaying .spotify-podcast-controls .now-playing-toggle #nowPlayingToggleIcon{width:30px!important;height:30px!important;display:grid!important;place-items:center!important;}
+#nowPlaying .player-state-icon{position:absolute!important;display:block!important;width:29px!important;height:29px!important;transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1)!important;}
+#nowPlaying .player-state-play{opacity:1;transform:scale(1) rotate(0);}
+#nowPlaying .player-state-pause{opacity:0;transform:scale(.72) rotate(8deg);}
+#nowPlaying .spotify-podcast-controls .now-playing-toggle[data-state="playing"] .player-state-play{opacity:0;transform:scale(.72) rotate(-8deg);}
+#nowPlaying .spotify-podcast-controls .now-playing-toggle[data-state="playing"] .player-state-pause{opacity:1;transform:scale(1) rotate(0);}
+#nowPlaying .spotify-podcast-controls .now-playing-toggle[data-state="playing"]{animation:pedTalkPlayerBreath 2.8s ease-out infinite;}
+#nowPlaying .now-playing-footer{display:none!important;}
+@media(max-height:680px){#nowPlaying .now-playing-main{gap:6px!important;padding-top:4px!important;}#nowPlaying .now-playing-art-wrap{width:min(58vw,25dvh,210px)!important;max-height:25dvh!important;}#nowPlaying .spotify-podcast-controls,#nowPlaying .spotify-podcast-controls .now-playing-toggle{transform:none;}#nowPlaying .spotify-podcast-controls{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr)!important;}#nowPlaying .spotify-podcast-controls .now-playing-toggle{width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;}}
+@media(prefers-reduced-motion:reduce){#nowPlaying .player-state-icon{transition:none!important}#nowPlaying .spotify-podcast-controls .now-playing-toggle[data-state="playing"]{animation:none!important}}
+
+#nowPlaying .now-playing-main > *{animation:pedTalkPlayerContentIn .42s cubic-bezier(.2,.8,.2,1) both;}
+#nowPlaying .now-playing-main > *:nth-child(1){animation-delay:70ms;}
+#nowPlaying .now-playing-main > *:nth-child(2){animation-delay:110ms;}
+#nowPlaying .now-playing-main > *:nth-child(3){animation-delay:150ms;}
+#nowPlaying .now-playing-main > *:nth-child(4){animation-delay:190ms;}
+@keyframes pedTalkPlayerContentIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#nowPlaying .now-playing-main > *{animation:none!important}}
