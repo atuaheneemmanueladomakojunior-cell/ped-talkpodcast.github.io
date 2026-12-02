@@ -1,0 +1,196 @@
+/* PED-Talk 3D listening gear — scoped to the Home greeting card and its picker. */
+.home-greeting-row{overflow:visible!important;position:relative;isolation:isolate;margin:112px 0 25px;--home-gear-glow:#2fbf71;box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 34px rgba(var(--home-gear-glow-rgb,47,191,113),.19);border-color:rgba(var(--home-gear-glow-rgb,47,191,113),.34);transition:box-shadow .45s ease,border-color .45s ease}
+.home-greeting-row::before{border-radius:inherit}
+.home-greeting-row .home-greeting{z-index:4;max-width:46%;position:relative}
+.home-greeting-row .home-headphones-art{display:none!important}
+.home-greeting-row canvas.home-gear-stage{position:absolute;z-index:3;right:-6px;bottom:-8px;width:58%;height:222px;display:block;background:transparent!important;touch-action:pan-y;cursor:grab;outline:none}
+.home-greeting-row canvas.home-gear-stage:active{cursor:grabbing}
+.home-gear-no-gl{position:absolute;right:16px;top:50%;z-index:4;transform:translateY(-50%);max-width:42%;color:var(--home-muted,#8d9991);font-size:12px;text-align:right}
+.home-gear-picker{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:17px 2px 5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.home-gear-picker::-webkit-scrollbar{display:none}
+.home-gear-picker button{flex:none;min-height:44px;padding:0 13px;border:1px solid var(--home-line,rgba(255,255,255,.16));border-radius:24px;background:var(--home-card,rgba(255,255,255,.08));color:var(--home-ink,inherit);font:600 12px/1 system-ui,-apple-system,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.home-gear-picker button[aria-pressed="true"]{border-color:var(--home-gear-glow,#2fbf71);box-shadow:0 0 0 1px var(--home-gear-glow,#2fbf71) inset,0 0 15px rgba(var(--home-gear-glow-rgb,47,191,113),.16)}
+.home-gear-picker button:focus-visible{outline:2px solid var(--home-gear-glow,#2fbf71);outline-offset:3px}
+.home-gear-picker .gear-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:var(--gear-swatch);box-shadow:0 0 0 1px rgba(0,0,0,.14) inset}
+.home-gear-picker .gear-auto{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(47,191,113,.3);border-radius:999px;padding:6px 11px;color:var(--text-secondary,inherit);font-size:11px;letter-spacing:.02em;white-space:nowrap}.home-gear-picker .gear-auto:before{content:'';width:6px;height:6px;border-radius:50%;background:#2fbf71;box-shadow:0 0 9px rgba(47,191,113,.7)}
+.home-gear-status{min-height:18px;margin:5px 2px 0;color:var(--home-muted,#8d9991);font-size:11px;line-height:1.4}
+@media(max-width:520px){.home-greeting-row canvas.home-gear-stage{right:-4px;bottom:-8px;width:59%;height:210px}.home-greeting-row .home-greeting{max-width:47%;font-size:clamp(16px,4.2vw,19px)}.home-gear-picker{margin-top:0;padding-top:15px}}
+@media(prefers-reduced-motion:reduce){.home-greeting-row,.home-gear-picker button{transition:none!important}}
+
+/* Premium GLB presentation: give the authored models room to breathe. */
+.home-greeting-row .home-greeting{max-width:39%;}
+.home-greeting-row canvas.home-gear-stage{right:-12px;bottom:-14px;width:66%;height:268px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.34));}
+.home-gear-picker .gear-auto{border:1px solid rgba(127,182,255,.28);background:rgba(127,182,255,.09);border-radius:999px;padding:9px 13px;color:var(--home-ink,inherit);font-size:12px;font-weight:650;letter-spacing:.01em;}
+@media(max-width:560px){.home-greeting-row .home-greeting{max-width:42%;}.home-greeting-row canvas.home-gear-stage{right:-8px;bottom:-8px;width:64%;height:218px;}}
+
+#homeGearPicker .gear-choice {
+  appearance: none;
+  border: 1px solid rgba(128, 150, 140, .28);
+  border-radius: 999px;
+  background: rgba(255,255,255,.055);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#homeGearPicker .gear-choice[aria-pressed="true"] {
+  border-color: var(--home-gear-glow, #7fb6ff);
+  box-shadow: 0 0 0 1px var(--home-gear-glow, #7fb6ff) inset;
+}
+
+/* Product-only presentation: let the authored earbuds stand clear of any source backdrop. */
+#homeGearPicker canvas,
+#homeGearStage canvas,
+.home-gear-stage canvas {
+  background: transparent !important;
+}
+
+
+/* Clean, card-free welcome composition with responsive product sizing. */
+.home-greeting-row{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  min-height:clamp(126px,34vw,170px)!important;
+  margin:112px 0 12px!important;
+  overflow:visible!important;
+}
+.home-greeting-row::before,.home-greeting-row::after{display:none!important;content:none!important}
+.home-greeting-row .home-greeting{
+  max-width:57%!important;
+  width:57%;
+  margin:0!important;
+  position:relative;
+  z-index:2;
+  font-size:clamp(21px,4.8vw,32px)!important;
+  line-height:1.16!important;
+  letter-spacing:-.035em;
+}
+.home-greeting-row canvas.home-gear-stage{
+  position:absolute;
+  z-index:1;
+  right:0!important;
+  bottom:-2px!important;
+  width:45%!important;
+  height:clamp(118px,34vw,170px)!important;
+  max-width:300px;
+  display:block;
+  background:transparent!important;
+  touch-action:pan-y;
+}
+.home-gear-picker,.home-gear-status{display:none!important}
+@media(max-width:420px){
+  .home-greeting-row{min-height:126px!important;margin-top:100px!important;margin-bottom:8px!important}
+  .home-greeting-row .home-greeting{max-width:58%!important;width:58%;font-size:clamp(20px,5.3vw,25px)!important}
+  .home-greeting-row canvas.home-gear-stage{width:44%!important;height:clamp(118px,34vw,142px)!important;right:-2px!important}
+}
+@media(min-width:760px){
+  .home-greeting-row{min-height:170px!important}
+  .home-greeting-row canvas.home-gear-stage{width:38%!important;height:170px!important}
+}
+
+/* Level 0 animation and Level 1 product reveal. */
+.home-greeting-row #homeLevelZeroVideo{position:absolute;z-index:1;right:0;bottom:-2px;width:45%;height:clamp(118px,34vw,170px);max-width:300px;object-fit:contain;display:block;background:transparent;pointer-events:none;opacity:1;transition:opacity .55s ease,transform .65s ease}
+.home-greeting-row #homeGearStage{opacity:1;transition:opacity .65s ease;display:block!important}
+.home-greeting-row.level-one-active #homeLevelZeroVideo{opacity:0;transform:scale(.94)}
+.home-greeting-row.level-one-active #homeGearStage{opacity:1;display:block!important}
+#levelUnlockToast{position:fixed;z-index:9999;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:13px 19px;border:1px solid rgba(0,230,118,.38);border-radius:18px;background:rgba(5,17,12,.94);color:#eafff2;box-shadow:0 12px 38px rgba(0,0,0,.38);font:600 14px/1.35 system-ui,sans-serif;text-align:center;transition:opacity .35s ease,transform .35s ease;backdrop-filter:blur(16px)}
+#levelUnlockToast.is-visible{opacity:1;transform:translate(-50%,0)}
+#levelUnlockToast strong{display:block;color:#00e676;font-size:15px;margin-bottom:2px}
+@media(max-width:420px){.home-greeting-row #homeLevelZeroVideo{width:44%;height:clamp(118px,34vw,142px);right:-2px}}
+@media(min-width:760px){.home-greeting-row #homeLevelZeroVideo{width:38%;height:170px}}
+
+
+/* Level 0 animation: keep the video visible, contained and autoplay-ready. */
+.home-greeting-row #homeLevelZeroVideo{position:absolute;z-index:2;right:0;top:50%;transform:translateY(-50%);display:block;width:56%;height:190px;max-width:230px;object-fit:contain;object-position:center;pointer-events:none;background:transparent;opacity:1;visibility:visible}
+.home-greeting-row #homeLevelZeroVideo[hidden]{display:none!important}
+.home-greeting-row.level-one-active #homeLevelZeroVideo{display:none!important}
+@media(max-width:520px){.home-greeting-row #homeLevelZeroVideo{width:55%;height:160px;right:0}}
+
+/* Light theme navigation: readable icons against a light navigation surface. */
+html[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.96)!important;border-top:1px solid rgba(20,42,62,.13)!important;box-shadow:0 -8px 26px rgba(18,38,58,.09)!important;backdrop-filter:blur(18px)}
+html[data-theme="light"] .bottom-nav button{color:#17324a!important;opacity:1!important}
+html[data-theme="light"] .bottom-nav button.selected,html[data-theme="light"] .bottom-nav button[aria-current="page"]{color:#087b4b!important}
+html[data-theme="light"] .bottom-nav button svg{stroke:currentColor!important;fill:none!important;opacity:1!important}
+html[data-theme="light"] .bottom-nav .world-nav-curve{filter:brightness(0) saturate(100%) opacity(.8)}
+html[data-theme="light"] .bottom-nav button:focus-visible{outline:2px solid #087b4b;outline-offset:4px;border-radius:12px}
+
+
+/* v10 — compact, balanced light-mode navigation; preserve globe-to-map state artwork. */
+html:not([data-theme="dark"]) body nav.bottom-nav {
+  position: fixed !important;
+  left: 50% !important; right: auto !important;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateX(-50%) !important;
+  width: min(380px, calc(100vw - 40px)) !important;
+  max-width: calc(100vw - 40px) !important;
+  height: 66px !important; min-height: 66px !important;
+  box-sizing: border-box !important;
+  display: flex !important; flex-direction: row !important;
+  align-items: center !important; justify-content: space-around !important;
+  gap: 0 !important; padding: 7px 10px !important;
+  border-radius: 24px !important;
+  background: rgba(255,255,255,.94) !important;
+  border: 1px solid rgba(16,37,29,.12) !important;
+  box-shadow: 0 7px 24px rgba(12,35,25,.13) !important;
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+  overflow: hidden !important; isolation: isolate !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view] {
+  position: relative !important; flex: 1 1 0 !important;
+  width: auto !important; min-width: 0 !important; max-width: none !important;
+  height: 50px !important; min-height: 50px !important;
+  margin: 0 !important; padding: 0 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  border: 0 !important; border-radius: 16px !important;
+  background: transparent !important; box-shadow: none !important;
+  color: #17372b !important; opacity: 1 !important;
+  mix-blend-mode: normal !important; filter: none !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view] > svg,
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view] > svg.world-nav-icon {
+  display: block !important; width: 25px !important; height: 25px !important;
+  max-width: 25px !important; max-height: 25px !important;
+  color: #17372b !important; stroke: #17372b !important;
+  fill: none !important; opacity: 1 !important;
+  mix-blend-mode: normal !important; filter: none !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view] > svg * {
+  stroke: currentColor !important; fill: none !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view="world"] > img.world-nav-curve {
+  display: block !important;
+  filter: brightness(0) saturate(100%) invert(17%) sepia(18%) saturate(1050%) hue-rotate(103deg) brightness(91%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav.world-curve-ready > button[data-view="world"] > img.world-nav-curve {
+  opacity: 1 !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav.world-curve-ready > button[data-view="world"] > svg.world-nav-icon {
+  opacity: 0 !important;
+  transform: scale(.82) !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav:not(.world-curve-ready) > button[data-view="world"] > svg.world-nav-icon {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view].selected {
+  color: #00a85a !important; background: rgba(0,168,90,.09) !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view].selected > svg,
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view].selected > svg * {
+  color: #00a85a !important; stroke: #00a85a !important;
+}
+html:not([data-theme="dark"]) body nav.bottom-nav > button[data-view] > span { display: none !important; }
+/* Level 0 no longer reserves a slot for the removed animation. */
+.home-greeting-row { min-height: 0 !important; }
+.home-greeting-row #homeLevelZeroVideo { display: none !important; }
