@@ -1,6 +1,11 @@
-importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+try {
+  importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+} catch (error) {
+  // A blocked or offline OneSignal CDN must not stop the offline cache from installing.
+  console.warn("PED-Talk: OneSignal worker script could not load", error);
+}
 
-const CACHE_NAME = "ped-talk-v97";
+const CACHE_NAME = "ped-talk-v98";
 const OFFLINE_AUDIO_CACHE = "ped-talk-offline-audio-v1";
 const BASE = new URL("./", self.registration.scope).pathname;
 const NOTIFICATION_SETTINGS_CACHE = "ped-talk-notification-settings-v1";
@@ -38,19 +43,31 @@ const FILES_TO_CACHE = [
   `${BASE}app/episode-detail.css?v=2`,
   `${BASE}app/episode-detail.js?v=2`,
   `${BASE}app/assets/home-studio-audio.jpg`,
-  `${BASE}app/gear-picker.js?v=3`,
-  `${BASE}app/gear-picker.css?v=3`,
   `${BASE}app/gear-picker.js?v=28`,
   `${BASE}app/gear-picker.css?v=11`,
   `${BASE}app/level-progression.js?v=9`,
   `${BASE}app/models/level-zero/sprouting_seed.glb`,
   `${BASE}app/assets/user-streak-flame.jpg`,
   `${BASE}app/profile-streak.js?v=1`,
-  `${BASE}app/world-post-sheet.css?v=4`
+  `${BASE}app/world-post-sheet.css?v=4`,
+  `${BASE}app/home-experience.js?v=6`,
+  `${BASE}app/account-auth.js?v=3`,
+  `${BASE}app/book-page.js?v=23`,
+  `${BASE}app/cinema-hub.js?v=1`,
+  `${BASE}app/cinema-reviews.js?v=2`,
+  `${BASE}app/cinema-reviews.css?v=2`,
+  `${BASE}app/ped-talk-world.js?v=14`,
+  `${BASE}app/world-comment-schedule.js?v=1`,
+  `${BASE}app/world-post-globe-feed.js?v=3`,
+  `${BASE}bible.html`,
+  `${BASE}episode.html`
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE)));
+  // Cache each file on its own so one missing or renamed file cannot block the whole worker from installing.
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => Promise.allSettled(FILES_TO_CACHE.map(url => cache.add(url))))
+  );
   self.skipWaiting();
 });
 
@@ -125,18 +142,28 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  const isNavigation = event.request.mode === "navigate" || url.pathname.endsWith("/index.html");
-  event.respondWith(
-    (isNavigation && event.preloadResponse ? event.preloadResponse : fetch(event.request, isNavigation ? { cache: "no-store" } : undefined))
-      .then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+  const isNavigation = event.request.mode === "navigate";
+  event.respondWith((async () => {
+    try {
+      // preloadResponse resolves to undefined when navigation preload did not run, so fall back to a normal fetch.
+      let response = isNavigation ? await event.preloadResponse : undefined;
+      if (!response) response = await fetch(event.request, isNavigation ? { cache: "no-store" } : undefined);
+      if (response && response.status === 200 && response.type === "basic") {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {}));
+      }
+      return response;
+    } catch (_) {
+      const cached = await caches.match(event.request, isNavigation ? { ignoreSearch: true } : undefined);
+      if (cached) return cached;
+      if (isNavigation) {
+        const fallback = url.pathname.startsWith(`${BASE}app`) ? `${BASE}app/index.html` : `${BASE}index.html`;
+        const page = await caches.match(fallback);
+        if (page) return page;
+      }
+      return Response.error();
+    }
+  })());
 });
 
 

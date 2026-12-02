@@ -29,11 +29,25 @@ module.exports = async function audioProxy(req, res) {
   try {
     const headers = {};
     if (req.headers.range) headers.Range = req.headers.range;
-    const upstream = await fetch(source, { method: req.method, headers, redirect: 'follow' });
-    const finalUrl = new URL(upstream.url || source.href);
-    if (!isAllowed(finalUrl)) {
+    // Follow redirects by hand so every hop is checked against the allow-list before it is requested.
+    let upstream;
+    let target = source;
+    for (let hop = 0; hop < 5; hop += 1) {
+      upstream = await fetch(target, { method: req.method, headers, redirect: 'manual' });
+      if (upstream.status < 300 || upstream.status >= 400) break;
+      const location = upstream.headers.get('location');
+      let next;
+      try { next = new URL(location || '', target); } catch (_) { next = null; }
+      if (!next || !isAllowed(next)) {
+        res.statusCode = 502;
+        return res.end('Audio host redirect was not permitted');
+      }
+      target = next;
+      upstream = null;
+    }
+    if (!upstream) {
       res.statusCode = 502;
-      return res.end('Audio host redirect was not permitted');
+      return res.end('Too many redirects');
     }
     if (!upstream.ok && upstream.status !== 206 && upstream.status !== 416) {
       res.statusCode = upstream.status;
