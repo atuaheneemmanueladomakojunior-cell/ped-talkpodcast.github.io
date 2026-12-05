@@ -100,7 +100,7 @@ async function initAccountAuth() {
   });
 
   try {
-    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2?bundle');
+    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.120.0?bundle');
     supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
