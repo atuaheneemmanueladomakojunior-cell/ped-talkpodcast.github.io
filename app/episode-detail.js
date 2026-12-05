@@ -6,12 +6,45 @@
   const OFFLINE_CACHE = 'ped-talk-offline-audio-v1';
   const text = value => String(value || '');
   function safeDescription(html) {
-    const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
-    doc.querySelectorAll('script,style,iframe,object,embed,form').forEach(node => node.remove());
-    doc.querySelectorAll('*').forEach(node => [...node.attributes].forEach(attr => {
-      if (/^on/i.test(attr.name) || (attr.name === 'href' && /^\s*javascript:/i.test(attr.value))) node.removeAttribute(attr.name);
-    }));
-    return doc.body.innerHTML;
+    const source = new DOMParser().parseFromString(String(html || ''), 'text/html');
+    const allowedTags = new Set(['P','BR','A','STRONG','B','EM','I','U','UL','OL','LI','BLOCKQUOTE','H2','H3','H4','HR']);
+    const blockedTags = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','TEXTAREA','SELECT','OPTION','SVG','MATH','TEMPLATE','NOSCRIPT']);
+    function clean(node, parent) {
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          parent.appendChild(document.createTextNode(child.nodeValue || ''));
+          return;
+        }
+        if (child.nodeType !== Node.ELEMENT_NODE || child.namespaceURI !== 'http://www.w3.org/1999/xhtml') return;
+        const tag = child.tagName;
+        if (blockedTags.has(tag)) return;
+        if (!allowedTags.has(tag)) {
+          clean(child, parent);
+          return;
+        }
+        const safe = document.createElement(tag.toLowerCase());
+        if (tag === 'A') {
+          const rawHref = child.getAttribute('href') || '';
+          try {
+            const url = new URL(rawHref, location.origin);
+            if (['https:', 'http:', 'mailto:'].includes(url.protocol)) {
+              safe.setAttribute('href', url.href);
+              if (url.origin !== location.origin) {
+                safe.setAttribute('target', '_blank');
+                safe.setAttribute('rel', 'noopener noreferrer nofollow');
+              }
+            }
+          } catch (_) {}
+        }
+        clean(child, safe);
+        parent.appendChild(safe);
+      });
+    }
+    const fragment = document.createDocumentFragment();
+    clean(source.body, fragment);
+    const container = document.createElement('div');
+    container.appendChild(fragment);
+    return container.innerHTML;
   }
   function formatDate(value) {
     const date = new Date(value);
