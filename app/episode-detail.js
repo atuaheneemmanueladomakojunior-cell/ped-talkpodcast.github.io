@@ -46,6 +46,10 @@
     container.appendChild(fragment);
     return container.innerHTML;
   }
+  if (params.get('security-test') === '1') {
+    window.__PEDTalkSecuritySanitizer = safeDescription;
+    return;
+  }
   function formatDate(value) {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat(undefined,{dateStyle:'medium'}).format(date);
