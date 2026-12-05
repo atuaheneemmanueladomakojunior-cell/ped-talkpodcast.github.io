@@ -27,7 +27,7 @@
     const output = sanitize(attack);
     const holder = document.createElement('div');
     holder.innerHTML = output;
-    assert(holder.querySelector('img,iframe,svg,object,script'), 'Active/embedded elements survived sanitization');
+    assert(!holder.querySelector('img,iframe,svg,object,script'), 'Active/embedded elements survived sanitization');
     assert(!holder.querySelector('[onclick],[onerror],[onload]'), 'Event-handler attribute survived sanitization');
     assert(![...holder.querySelectorAll('a')].some(a => /^(javascript|data):/i.test(a.getAttribute('href') || '')), 'Unsafe URL protocol survived sanitization');
     const external = [...holder.querySelectorAll('a')].find(a => a.href.startsWith('https://example.org/'));
