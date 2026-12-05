@@ -36,7 +36,7 @@ try {
     "--dump-dom", "http://127.0.0.1:" + port + "/security-tests/simulation.html"
   ], { encoding: "utf8", timeout: 20000, maxBuffer: 2 * 1024 * 1024 });
   assert.equal(run.status, 0, "Headless browser failed: " + (run.stderr || run.error || "unknown error"));
-  assert.match(run.stdout, /data-test-status="pass"/, "Browser simulation failed: " + run.stdout.slice(-1800));
+  assert.match(run.stdout, /data-test-status="pass"/, "Browser simulation failed; browser=" + browser + "; status=" + run.status + "; stderr=" + (run.stderr || "") + "; stdout=" + (run.stdout || "" ).slice(-1800));
   console.log("PASS: browser simulation neutralized injection canaries, cleaned only synthetic storage/cache markers, and mocked the network.");
 } finally {
   await new Promise((resolveClose) => server.close(resolveClose));
