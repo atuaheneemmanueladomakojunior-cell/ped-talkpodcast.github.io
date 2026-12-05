@@ -16,8 +16,8 @@ const allowedHashes = new Set([...scriptSrc.matchAll(/'sha256-([^']+)'/g)].map((
 const inlineScripts = [];
 for (const file of ["index.html", "app/index.html"]) {
   const html = readFileSync(file, "utf8");
-  for (const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
-    if (!/\\bsrc\\s*=/.test(match[1])) inlineScripts.push({ file, hash: "sha256-" + createHash("sha256").update(match[2], "utf8").digest("base64") });
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (!/\bsrc\s*=/.test(match[1])) inlineScripts.push({ file, hash: "sha256-" + createHash("sha256").update(match[2], "utf8").digest("base64") });
   }
 }
 const missingHashes = inlineScripts.filter((item) => !allowedHashes.has(item.hash));
@@ -27,7 +27,7 @@ console.log("PASS: " + inlineScripts.length + " inline scripts match the enforce
 const episodeSource = readFileSync("app/episode-detail.js", "utf8");
 assert.ok(episodeSource.includes("const allowedTags = new Set("), "Podcast HTML must use an element allowlist");
 assert.ok(episodeSource.includes("['https:', 'http:', 'mailto:'].includes(url.protocol)"), "Podcast links must use safe protocols");
-assert.ok(!/setAttribute\\(\\s*attr\\.name/.test(episodeSource), "Sanitizer must not copy arbitrary attributes");
+assert.ok(!/setAttribute\(\s*attr\.name/.test(episodeSource), "Sanitizer must not copy arbitrary attributes");
 console.log("PASS: podcast description sanitizer retains strict element and URL allowlists.");
 
 const sw = readFileSync("service-worker.js", "utf8");
@@ -35,7 +35,7 @@ assert.ok(sw.includes("app/streak-recorder.js?v=1"), "Streak recorder must be in
 console.log("PASS: streak recorder is included in the service-worker precache.");
 
 const appHtml = readFileSync("app/index.html", "utf8");
-const oneSignalTag = appHtml.match(/<script\\b[^>]*src=["']https:\\/\\/cdn\\.onesignal\\.com\\/sdks\\/web\\/v16\\/OneSignalSDK\\.page\\.js["'][^>]*>/i)?.[0] ?? "";
+const oneSignalTag = appHtml.match(/<script\b[^>]*src=["']https:\/\/cdn\.onesignal\.com\/sdks\/web\/v16\/OneSignalSDK\.page\.js["'][^>]*>/i)?.[0] ?? "";
 assert.ok(oneSignalTag, "Expected pinned OneSignal v16 page SDK URL.");
 assert.ok(/crossorigin=["']anonymous["']/i.test(oneSignalTag), "OneSignal page SDK should use anonymous CORS.");
 assert.ok(/referrerpolicy=["']no-referrer["']/i.test(oneSignalTag), "OneSignal page SDK should not receive referrer details.");
