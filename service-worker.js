@@ -5,7 +5,7 @@ try {
   console.warn("PED-Talk: OneSignal worker script could not load", error);
 }
 
-const CACHE_NAME = "ped-talk-v98";
+const CACHE_NAME = "ped-talk-v99";
 const OFFLINE_AUDIO_CACHE = "ped-talk-offline-audio-v1";
 const BASE = new URL("./", self.registration.scope).pathname;
 const NOTIFICATION_SETTINGS_CACHE = "ped-talk-notification-settings-v1";
@@ -49,6 +49,7 @@ const FILES_TO_CACHE = [
   `${BASE}app/models/level-zero/sprouting_seed.glb`,
   `${BASE}app/assets/user-streak-flame.jpg`,
   `${BASE}app/profile-streak.js?v=1`,
+  `${BASE}app/streak-recorder.js?v=1`,
   `${BASE}app/world-post-sheet.css?v=4`,
   `${BASE}app/home-experience.js?v=6`,
   `${BASE}app/account-auth.js?v=3`,
