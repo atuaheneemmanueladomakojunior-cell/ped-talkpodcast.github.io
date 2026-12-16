@@ -158,7 +158,7 @@ nav a:hover{color:var(--green)!important}
 .about-grid{gap:70px}
 .about-copy p{color:#526158;line-height:1.8}
 .topic{background:#fff!important;border-color:rgba(16,37,27,.12)!important;color:#365443!important}
-.subscription{display:none!important}
+.subscription{display:block!important;background:#f7f9f6!important;color:var(--ink)!important;padding:64px 0!important}.subscription h2{margin:8px 0 12px;font-size:clamp(30px,4vw,46px);line-height:1.02;letter-spacing:-.055em}.subscription p{max-width:620px;color:#5e6d63}.subscription-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px}.standby{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid rgba(16,37,27,.16);border-radius:999px;color:#506257;font-size:12px;font-weight:750;white-space:nowrap}
 .contact{background:#10251b!important;color:#fff!important;padding:72px 0!important}
 .contact h2{color:#fff}
 .contact p{color:#c6d3ca}
@@ -299,3 +299,23 @@ nav a:not(.nav-listen):hover,nav a:not(.nav-listen):focus-visible{color:#286b48}
 .footer-legal{margin-top:26px;padding-top:17px;border-top:1px solid rgba(255,255,255,.14);color:#9eafa4;font-size:11px}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr!important}.hero-showcase{min-height:360px!important}.hero-track,.hero-slide{min-height:360px!important}.footer-main{grid-template-columns:1fr;gap:14px}}
 @media(max-width:600px){.explore-grid{grid-template-columns:1fr}.hero-showcase,.hero-track,.hero-slide{min-height:320px!important}.hero-slide--podcast .hero-card-center{min-height:210px!important}.recent-grid{grid-template-columns:1fr!important}.footer-links{justify-content:flex-start!important}}
+
+
+/* Restored editorial depth: discovery, purpose, and conversation themes. */
+.discover{background:#fff!important}
+.discover-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.discover-card{min-width:0;padding:16px;border:1px solid rgba(16,37,27,.11);border-radius:12px;background:#f8faf7}
+.discover-art{display:block;width:100%;height:145px;object-fit:cover;border-radius:8px;margin-bottom:15px}
+.discover-card .episode-meta{margin:0 0 8px;color:#397653;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.discover-card h3{margin:0 0 8px;font-size:19px;line-height:1.12;letter-spacing:-.035em}
+.discover-card p{margin:0 0 15px;color:#647168;font-size:13px;line-height:1.6}
+.discover-card .text-link{font-size:12px;font-weight:800}
+.healing{background:#f4f6f3!important;color:var(--ink)!important}
+.healing-art img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+.about-section{background:#fff!important}
+.topic-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.topic-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid rgba(16,37,27,.1);border-radius:10px;background:#f8faf7}
+.topic-card strong{color:#244b35;font-size:14px}
+.topic-card span{color:#68766d;font-size:12px;line-height:1.5}
+@media(max-width:850px){.discover-track{grid-template-columns:repeat(2,minmax(0,1fr))}.subscription-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.discover-track{grid-template-columns:1fr}.discover-art{height:190px}.topic-cards{grid-template-columns:1fr}.healing-art img{min-height:230px}}
