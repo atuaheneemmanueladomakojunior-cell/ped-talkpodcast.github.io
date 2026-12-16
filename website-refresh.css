@@ -231,3 +231,11 @@ nav a:not(.nav-listen):hover,nav a:not(.nav-listen):focus-visible{color:#286b48}
 .info-page footer p{margin:0;color:#c5d2c9;font-size:13px}
 @media(max-width:760px){.info-page-content{grid-template-columns:1fr}.info-page nav{gap:15px}.info-page-main{padding:58px 0}}
 @media(max-width:560px){.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%;justify-content:center}.nav-listen{padding-inline:14px!important}}
+
+@media(max-width:850px){
+ .info-page .menu{display:block}
+ .info-page nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:60;flex-direction:column;align-items:stretch;gap:0;padding:12px 22px 18px;background:#fff;border-bottom:1px solid rgba(16,37,27,.12);box-shadow:0 14px 24px rgba(16,37,27,.08)}
+ .info-page nav.open{display:flex}
+ .info-page nav a{padding:12px 0}
+ .info-page nav .nav-listen{justify-content:center;margin-top:8px}
+}
