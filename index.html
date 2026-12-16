@@ -323,7 +323,7 @@
       <a class="brand" href="#home" aria-label="PED-Talk home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a>
       <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">☰</button>
       <nav id="navLinks" aria-label="Primary navigation">
-        <a href="#featured">Featured</a><a href="#episodes">Episodes</a><a href="#about">About</a><a href="./bible.html">Bible</a><a href="#contact">Contact</a><a href="#subscribe">Subscribe</a><a class="nav-listen" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener">Listen on Spotify ↗</a>
+        <a href="#featured">Featured</a><a href="#episodes">Episodes</a><a href="./about.html">About</a><a href="./bible.html">Bible</a><a href="./contact.html">Contact</a><a class="nav-listen" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer" aria-label="Listen to PED-Talk on Spotify">Listen <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -343,7 +343,7 @@
   <main>
     <section class="hero" id="home">
       <div class="wrap hero-grid">
-        <div><div class="eyebrow">Anagkazo Media presents</div><h1>Real conversations.<br><em>Brighter days.</em></h1><p class="hero-copy">PED-Talk — Personal Education Daily — is a space for honest conversations about faith, relationships, growth and the everyday choices that shape who we become.</p><div class="actions"><a class="button" href="#featured">▶ Start listening</a><a class="button ghost" href="#about">Discover PED-Talk</a></div><div class="hero-note">New conversations for the journey ahead</div><div class="install-prompt visible" id="installPrompt"><span id="installMessage">Add PED-Talk directly to your phone.</span><button class="button" id="installButton" type="button">Install App</button></div></div>
+        <div><div class="eyebrow">Anagkazo Media presents</div><h1>Real conversations.<br><em>Brighter days.</em></h1><p class="hero-copy">PED-Talk — Personal Education Daily — is a space for honest conversations about faith, relationships, growth and the everyday choices that shape who we become.</p><div class="actions hero-actions"><a class="button listen-primary" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer"><span class="listen-mark" aria-hidden="true">▶</span><span>Listen to PED-Talk</span><span class="listen-arrow" aria-hidden="true">↗</span></a><a class="button ghost" href="#episodes">Explore episodes <span aria-hidden="true">→</span></a></div><div class="hero-note">New conversations for the journey ahead</div><div class="install-prompt visible" id="installPrompt"><span id="installMessage">Add PED-Talk directly to your phone.</span><button class="button" id="installButton" type="button">Install App</button></div></div>
         <div class="hero-showcase" id="heroShowcase" aria-label="PED-Talk visual story">
           <div class="hero-track" id="heroTrack">
             <article class="hero-slide hero-slide--podcast"><div class="hero-card-top"><span>Podcast & conversation</span><span>01</span></div><div class="hero-card-center"><div class="orb" aria-hidden="true"></div><div class="hero-wave" aria-hidden="true"><i style="--h:19px"></i><i style="--h:37px"></i><i style="--h:25px"></i><i style="--h:51px"></i><i style="--h:31px"></i><i style="--h:43px"></i><i style="--h:22px"></i><i style="--h:49px"></i><i style="--h:29px"></i><i style="--h:39px"></i><i style="--h:19px"></i></div><h2 class="hero-card-title">PED<span>-</span><br>TALK.</h2></div><div class="hero-card-bottom"><span>Personal education daily</span><span>Anagkazo</span></div></article>
@@ -385,26 +385,23 @@
     </div></section>
     <section class="section library" id="episodes"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark">The PED-Talk library</div><h2>Listen. Reflect. Grow.</h2></div><p>Episodes for the real parts of life — from relationships and character to faith, purpose and personal growth.</p></div><div class="library-toolbar" aria-label="Episode filters"><label class="season-select">Season<select id="seasonFilter"><option value="all">All seasons</option></select></label><div class="category-filters" id="categoryFilters" aria-label="Episode categories"></div></div><div id="podcast-episodes" class="episode-grid"><p class="status">Loading episodes...</p></div><p id="updateStatus" class="status" aria-live="polite"></p></div></section>
     <section class="section healing" id="healing"><div class="wrap healing-grid"><div class="healing-copy"><div class="eyebrow">The heart behind the sound</div><h2>Our sounds are meant to heal.</h2><p>Anagkazo Media recognises the responsibility that comes with being heard. PED-Talk is made to support emotional health, create room for honest reflection and remind our listeners that they do not have to carry every season alone.</p><div class="healing-note">Listen slowly. Feel honestly. Take the next step with hope.</div></div><figure class="healing-art"><img src="https://images.unsplash.com/photo-1788517639621-585753d96e0b?auto=format&fit=crop&fm=jpg&q=85&w=1800" alt="A candid moment of conversation and shared learning in Nairobi, Kenya" loading="lazy"><figcaption class="healing-caption">A story of being heard, held and helped forward.</figcaption></figure></div></section>
-    <section class="section" id="ecosystem" aria-labelledby="ecoTitle"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow dark">Beyond the  <footer><div class="wrap">
-      <div class="footer-cols">
-        <div class="footer-brand"><a class="brand" href="#home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a><p>Real conversations. Brighter days.</p></div>
-        <div class="footer-col" role="group" aria-label="Podcast"><h4>Podcast</h4><a href="#featured">Latest episode</a><a href="#episodes">All episodes</a><a href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer">Spotify ↗</a></div>
-        <div class="footer-col" role="group" aria-label="Explore"><h4>Explore</h4><a href="./bible.html">Bible</a><a href="./app/">The app</a><a href="#pillars">What we offer</a></div>
-        <div class="footer-col" role="group" aria-label="Company"><h4>Company</h4><a href="#about">About</a><a href="#healing">Healing</a><a href="#contact">Contact</a><a href="./app/privacy.html">Privacy</a></div>
+    <section class="section ecosystem" id="ecosystem" aria-labelledby="ecoTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow dark">Beyond the podcast</div><h2 id="ecoTitle">A wider space to grow.</h2></div>
+          <p>Explore the other ways Anagkazo Media creates room for stories, learning and encouragement.</p>
+        </div>
+        <div class="eco-grid">
+          <article class="eco-card"><small>Watch</small><h3>Anagkazo Cinema</h3><p>Stories and visual experiences made to inform, inspire and open new perspectives.</p><a href="./about.html">Discover Anagkazo →</a></article>
+          <article class="eco-card"><small>Explore</small><h3>PED-Talk Library</h3><p>Return to meaningful conversations and keep learning at your own pace.</p><a href="#episodes">Explore episodes →</a></article>
+          <article class="eco-card"><small>Listen</small><h3>Voice of Healing</h3><p>Stories, sound and stillness for the moments that need a gentler place to land.</p><a href="#healing">Discover the story →</a></article>
+        </div>
       </div>
-      <p class="footer-legal">© <span id="year"></span> Anagkazo Media. All rights reserved. Built for brighter days.</p>
-    </div></footer>>Explore books →</a></article>
-        <article class="eco-card"><small>In the quiet</small><h3>Voice of Healing</h3><p>Stories, sound and stillness for the moments that need a gentler place to land.</p><a href="#healing">Read the story →</a></article>
-      </div>
-    </div></section>
+    </section>
 
-    <section class="section about-section" id="about"><div class="wrap about-grid"><div><div class="eyebrow dark">Who we are</div><h2>More than a podcast. A place to grow.</h2></div><div class="about-copy"><p>PED-Talk — Personal Education Daily — creates room for meaningful conversations about the things that shape our everyday lives.</p><p>From relationships and family to friendship, faith, youth and personal development, our aim is simple: to help people see a brighter day.</p><div class="topic-list" aria-label="PED-Talk topics"><span class="topic">Relationships</span><span class="topic">Family</span><span class="topic">Friends</span><span class="topic">Faith</span><span class="topic">Personal growth</span><span class="topic">Youth & education</span></div></div></div></section>
-    <section class="section subscription" id="subscribe"><div class="wrap subscription-grid"><div><div class="eyebrow dark">Coming soon</div><h2>Stay close to the conversation.</h2><p>Subscriptions will make it easier to follow new releases, receive thoughtful updates and build a daily listening rhythm. This feature is currently on standby while we prepare it properly.</p></div><button class="standby" type="button" disabled aria-disabled="true">Subscriptions on standby</button></div></section>
-    <section class="section contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Anagkazo Media</div><h2>Have a story, idea or partnership in mind?</h2><p>Keep the conversation going. Follow PED-Talk on Spotify, share an episode with someone who needs it, or connect with the team behind the show.</p></div><a class="button dark" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener">Follow PED-Talk ↗</a></div></section>
   </main>
 
-  <footer><div class="wrap"><div class="footer-row"><a class="brand" href="#home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a><div class="footer-links"><a href="#about">About</a><a href="#healing">Healing</a><a href="./bible.html">Bible</a><a href="#contact">Contact</a><a href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener">Spotify ↗</a></div></div><p>© <span id="year"></span> Anagkazo Media. All rights reserved. Built for brighter days.</p></div></footer>
+  <footer><div class="wrap"><div class="footer-row"><a class="brand" href="#home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a><div class="footer-links"><a href="./about.html">About</a><a href="#healing">Healing</a><a href="./bible.html">Bible</a><a href="./contact.html">Contact</a><a href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener">Spotify ↗</a></div></div><p>© <span id="year"></span> Anagkazo Media. All rights reserved. Built for brighter days.</p></div></footer>
   <div class="dwoop-backdrop" id="dwoopBackdrop" role="dialog" aria-modal="true" aria-labelledby="dwoopTitle" aria-hidden="true"><div class="dwoop-card"><button class="dwoop-close" id="dwoopClose" type="button" aria-label="Close enlarged view">×</button><div class="dwoop-content" id="dwoopContent"></div></div></div>
 
   <script>
