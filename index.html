@@ -315,6 +315,7 @@
     a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(183,213,138,.58); }
     @media (prefers-reduced-motion: reduce) { a, button, [role="button"] { transition: none !important; } a:active, button:active, [role="button"]:active { transform: none; } }
   </style>
+  <link rel="stylesheet" href="./website-refresh.css?v=1">
 </head>
 <body>
   <header>
@@ -365,9 +366,39 @@
       </div>
     </section>
 
-    <section class="section" id="featured"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark">Start here</div><h2>One conversation<br>can change a day.</h2></div><p>Listen to the latest PED-Talk release, then explore the library for more conversations that meet you where you are.</p></div><div id="featuredEpisode" class="feature"><p class="status">Loading featured episode...</p></div></div></section>
+    <section class="section recent" id="featured" aria-labelledby="recentTitle"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow dark">Recent conversations</div><h2 id="recentTitle">One conversation<br>can change a day.</h2></div><a class="text-link dark" href="#episodes">All episodes →</a></div>
+      <div class="recent-grid">
+        <div id="featuredEpisode" class="feature"><p class="status">Loading featured episode...</p></div>
+        <aside class="upnext" aria-labelledby="upnextTitle"><div class="eyebrow dark" id="upnextTitle">Up next</div><ol class="upnext-list" id="upnextList"><li class="status">Loading…</li></ol></aside>
+      </div>
+      <div class="stat-strip" id="statStrip" aria-label="PED-Talk at a glance" hidden></div>
+    </div></section>
+    <section class="section" id="pillars" aria-labelledby="pillarsTitle"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow dark">Everything in one place</div><h2 id="pillarsTitle">Listen. Read.<br>Grow. Belong.</h2></div><p>PED-Talk is more than episodes. Here is how you can be part of it.</p></div>
+      <div class="pillar-grid">
+        <article class="pillar"><small>01 · Listen</small><h3>The podcast</h3><p>Honest conversations about faith, relationships and growth, ready whenever you are.</p><a href="#featured">Start listening →</a></article>
+        <article class="pillar"><small>02 · Read</small><h3>The Word</h3><p>Read Scripture in the PED-Talk Bible and keep the passages that speak to you.</p><a href="./bible.html">Open the Bible →</a></article>
+        <article class="pillar"><small>03 · Grow</small><h3>The app</h3><p>Install PED-Talk, keep your listening streak alive and pick up right where you left off.</p><a href="./app/">Open the app →</a></article>
+        <article class="pillar"><small>04 · Belong</small><h3>The World</h3><p>Share a word of encouragement with listeners everywhere, and stay anonymous if you prefer.</p><a href="./app/">Enter the World →</a></article>
+      </div>
+    </div></section>
     <section class="section library" id="episodes"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark">The PED-Talk library</div><h2>Listen. Reflect. Grow.</h2></div><p>Episodes for the real parts of life — from relationships and character to faith, purpose and personal growth.</p></div><div class="library-toolbar" aria-label="Episode filters"><label class="season-select">Season<select id="seasonFilter"><option value="all">All seasons</option></select></label><div class="category-filters" id="categoryFilters" aria-label="Episode categories"></div></div><div id="podcast-episodes" class="episode-grid"><p class="status">Loading episodes...</p></div><p id="updateStatus" class="status" aria-live="polite"></p></div></section>
     <section class="section healing" id="healing"><div class="wrap healing-grid"><div class="healing-copy"><div class="eyebrow">The heart behind the sound</div><h2>Our sounds are meant to heal.</h2><p>Anagkazo Media recognises the responsibility that comes with being heard. PED-Talk is made to support emotional health, create room for honest reflection and remind our listeners that they do not have to carry every season alone.</p><div class="healing-note">Listen slowly. Feel honestly. Take the next step with hope.</div></div><figure class="healing-art"><img src="./assets/ped-talk-healing-story.jpg" alt="A quiet, anonymous moment of supportive conversation between two Black people" loading="lazy"><figcaption class="healing-caption">A story of being heard, held and helped forward.</figcaption></figure></div></section>
+    <section class="section" id="ecosystem" aria-labelledby="ecoTitle"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow dark">Beyond the  <footer><div class="wrap">
+      <div class="footer-cols">
+        <div class="footer-brand"><a class="brand" href="#home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a><p>Real conversations. Brighter days.</p></div>
+        <div class="footer-col" role="group" aria-label="Podcast"><h4>Podcast</h4><a href="#featured">Latest episode</a><a href="#episodes">All episodes</a><a href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer">Spotify ↗</a></div>
+        <div class="footer-col" role="group" aria-label="Explore"><h4>Explore</h4><a href="./bible.html">Bible</a><a href="./app/">The app</a><a href="#pillars">What we offer</a></div>
+        <div class="footer-col" role="group" aria-label="Company"><h4>Company</h4><a href="#about">About</a><a href="#healing">Healing</a><a href="#contact">Contact</a><a href="./app/privacy.html">Privacy</a></div>
+      </div>
+      <p class="footer-legal">© <span id="year"></span> Anagkazo Media. All rights reserved. Built for brighter days.</p>
+    </div></footer>>Explore books →</a></article>
+        <article class="eco-card"><small>In the quiet</small><h3>Voice of Healing</h3><p>Stories, sound and stillness for the moments that need a gentler place to land.</p><a href="#healing">Read the story →</a></article>
+      </div>
+    </div></section>
+
     <section class="section about-section" id="about"><div class="wrap about-grid"><div><div class="eyebrow dark">Who we are</div><h2>More than a podcast. A place to grow.</h2></div><div class="about-copy"><p>PED-Talk — Personal Education Daily — creates room for meaningful conversations about the things that shape our everyday lives.</p><p>From relationships and family to friendship, faith, youth and personal development, our aim is simple: to help people see a brighter day.</p><div class="topic-list" aria-label="PED-Talk topics"><span class="topic">Relationships</span><span class="topic">Family</span><span class="topic">Friends</span><span class="topic">Faith</span><span class="topic">Personal growth</span><span class="topic">Youth & education</span></div></div></div></section>
     <section class="section subscription" id="subscribe"><div class="wrap subscription-grid"><div><div class="eyebrow dark">Coming soon</div><h2>Stay close to the conversation.</h2><p>Subscriptions will make it easier to follow new releases, receive thoughtful updates and build a daily listening rhythm. This feature is currently on standby while we prepare it properly.</p></div><button class="standby" type="button" disabled aria-disabled="true">Subscriptions on standby</button></div></section>
     <section class="section contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Anagkazo Media</div><h2>Have a story, idea or partnership in mind?</h2><p>Keep the conversation going. Follow PED-Talk on Spotify, share an episode with someone who needs it, or connect with the team behind the show.</p></div><a class="button dark" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener">Follow PED-Talk ↗</a></div></section>
@@ -552,5 +583,6 @@
     });
   </script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.error("Service worker registration failed:", error)));</script>
+  <script src="./website-refresh.js?v=1" defer></script>
 </body>
 </html>
