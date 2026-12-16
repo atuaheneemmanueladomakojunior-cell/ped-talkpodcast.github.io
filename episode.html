@@ -15,7 +15,7 @@
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="./"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a><a class="back" href="./#episodes">← All episodes</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="./"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a><a class="back" href="./#episodes"> All episodes</a></div></header>
   <main class="page"><div class="wrap" id="app"><p>Loading episode...</p></div></main>
   <script>
     const base = "./";
@@ -26,7 +26,7 @@
       document.title=`${episode.title||"PED-Talk Episode"} | PED-Talk`;
       const number=String(episode.title||"").match(/S\d+E(\d+)/i)?.[1]||String(total-index).padStart(2,"0");
       const published=episode.published?new Date(episode.published).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}):"";
-      app.innerHTML=`<article class="episode"><div class="art">${episode.image?`<img src="${episode.image}" alt="${episode.title||"PED-Talk"} episode artwork">`:""}</div><div class="content"><div class="eyebrow">PED-Talk · Episode ${number}</div><h1>${episode.title||"PED-Talk Episode"}</h1><div class="date">${published}</div><p>${clean(episode.description)||"A meaningful conversation from PED-Talk."}</p><div id="audio"></div><div class="actions"><a class="button" href="${episode.link||base+"#episodes"}" target="_blank" rel="noopener">Open on Spotify ↗</a><a class="button alt" href="${base}#episodes">Browse the library</a></div></div></article>`;
+      app.innerHTML=`<article class="episode"><div class="art">${episode.image?`<img src="${episode.image}" alt="${episode.title||"PED-Talk"} episode artwork">`:""}</div><div class="content"><div class="eyebrow">PED-Talk · Episode ${number}</div><h1>${episode.title||"PED-Talk Episode"}</h1><div class="date">${published}</div><p>${clean(episode.description)||"A meaningful conversation from PED-Talk."}</p><div id="audio"></div><div class="actions"><a class="button" href="${episode.link||base+"#episodes"}" target="_blank" rel="noopener">Open on Spotify </a><a class="button alt" href="${base}#episodes">Browse the library</a></div></div></article>`;
       if(episode.audio)document.getElementById("audio").appendChild(player(episode));
     }
     async function load(){try{const index=Number(new URLSearchParams(location.search).get("episode"));const response=await fetch(`${base}episodes.json?v=${Date.now()}`);if(!response.ok)throw Error();const data=await response.json();if(!Number.isInteger(index)||!data.episodes[index])throw Error();render(data.episodes[index],index,data.episodes.length);}catch(e){app.innerHTML='<div class="error"><div class="eyebrow">PED-Talk</div><h1>Episode not found.</h1><p>Return to the library to explore the available conversations.</p><a class="button" href="./#episodes">Back to episodes</a></div>';}}
