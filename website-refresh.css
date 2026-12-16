@@ -3,7 +3,7 @@
 .recent-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr); gap:22px; align-items:stretch; }
 .recent .feature { grid-template-columns:minmax(200px,.6fr) minmax(0,1.4fr); }
 .recent .feature-art { min-height:0; }
-.feature-info .recent-meta { margin:0 0 10px; color:var(--lime,#a6df54); font:750 12px/1.4 inherit; letter-spacing:.06em; }
+.feature-info .recent-meta { margin:0 0 10px; color:var(--lime,#a6df54); font-family:inherit; font-size:12px; font-weight:750; line-height:1.4; letter-spacing:.06em; }
 .recent-links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:10px; }
 .upnext { display:flex; flex-direction:column; padding:20px 16px 14px; border:1px solid var(--line-dark,#d7e0d8); border-radius:24px; background:var(--white,#fff); color:var(--ink,#102119); }
 .upnext .eyebrow { padding:0 8px; }
