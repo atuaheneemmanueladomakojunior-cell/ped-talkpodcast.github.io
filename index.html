@@ -350,8 +350,8 @@
         <div id="featuredEpisode" class="feature"><p class="status">Loading featured episode...</p></div>
         <aside class="upnext" aria-labelledby="upnextTitle"><div class="eyebrow dark" id="upnextTitle">Up next</div><ol class="upnext-list" id="upnextList"><li class="status">Loading…</li></ol></aside>
       </div>
-      <div class="stat-strip" id="statStrip" aria-label="PED-Talk at a glance" hidden></div>
     </div></section>
+<section class="section library" id="episodes"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark">The PED-Talk library</div><h2>Listen. Reflect. Grow.</h2></div><p>Episodes for the real parts of life — from relationships and character to faith, purpose and personal growth.</p></div><div class="library-toolbar" aria-label="Episode filters"><label class="season-select">Season<select id="seasonFilter"><option value="all">All seasons</option></select></label><div class="category-filters" id="categoryFilters" aria-label="Episode categories"></div></div><div id="podcast-episodes" class="episode-grid"><p class="status">Loading episodes...</p></div></div></section>
     <section class="section explore-section" id="explore" aria-labelledby="exploreTitle">
       <div class="wrap">
         <div class="section-head">
@@ -364,7 +364,7 @@
         </div>
       </div>
     </section>
-    <section class="section library" id="episodes"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark">The PED-Talk library</div><h2>Listen. Reflect. Grow.</h2></div><p>Episodes for the real parts of life — from relationships and character to faith, purpose and personal growth.</p></div><div class="library-toolbar" aria-label="Episode filters"><label class="season-select">Season<select id="seasonFilter"><option value="all">All seasons</option></select></label><div class="category-filters" id="categoryFilters" aria-label="Episode categories"></div></div><div id="podcast-episodes" class="episode-grid"><p class="status">Loading episodes...</p></div></div></section></main>
+    </main>
 
   <footer class="site-footer">
     <div class="wrap">
@@ -391,7 +391,6 @@
     function makeArtwork(episode, className = "") { const img = document.createElement("img"); img.src = episode.image || ""; img.alt = `${episode.title || "PED-Talk"} episode artwork`; img.loading = className === "feature-art-image" ? "eager" : "lazy"; img.decoding = "async"; if (className) img.className = className; if (className === "feature-art-image") img.fetchPriority = "high"; img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true }); img.onerror = () => { img.style.display = "none"; }; return img; }
     function episodeNumber(episode, index, total) { const match = String(episode.title || "").match(/S\d+E(\d+)/i); return match ? `EPISODE ${match[1].padStart(2, "0")}` : `EPISODE ${total - index}`; }
 
-    function isChristmasSeason() { const now = new Date(); return now >= new Date(now.getFullYear(), 9, 30) && now <= new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999); }
     let allEpisodes = []; let activeCategory = "all";
     function renderLibraryFilters(episodes) {
       const seasonFilter = document.getElementById("seasonFilter"); const seasons = [...new Set(episodes.map(e => e.season || "Season 1"))]; seasonFilter.innerHTML = '<option value="all">All seasons</option>' + seasons.map(season => `<option value="${season}">${season}</option>`).join("");
@@ -426,7 +425,7 @@
         return;
       }
       if (!deferredInstallPrompt) {
-        if (installMessage) installMessage.textContent = "Installation is not available yet. Open this website in Chrome, ensure you are online, and try again shortly. You can also use Chrome’s menu  Install app.";
+        if (installMessage) installMessage.textContent = "Installation is not available yet. Open this website in Chrome, ensure you are online, and try again shortly. You can also use Chrome’s menu, then choose Install app.";
         return;
       }
       const promptEvent = deferredInstallPrompt;
