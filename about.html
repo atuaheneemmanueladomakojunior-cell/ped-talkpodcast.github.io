@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PED-Talk by Anagkazo Media — real conversations. Brighter days.">
+<link rel="icon" href="./icons/ped-talk-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./website-refresh.css?v=3">
+<title>About PED-Talk | Anagkazo Media</title>
+</head>
+<body class="info-page">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./index.html" aria-label="PED-Talk home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a>
+    <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">☰</button>
+    <nav id="navLinks" aria-label="Primary navigation">
+      <a href="./index.html#featured">Featured</a>
+      <a href="./index.html#episodes">Episodes</a>
+      <a href="./about.html" aria-current="page">About</a>
+      <a href="./bible.html">Bible</a>
+      <a href="./contact.html">Contact</a>
+      <a class="nav-listen" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer">Listen <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main class="info-page-main"><div class="wrap">
+<section class="info-page-hero">
+  <div class="eyebrow dark">Who we are</div>
+  <h1>More than a podcast. A place to grow.</h1>
+  <p>PED-Talk means Personal Education Daily. It is a space for honest conversations about faith, relationships, character, growth and the everyday choices that shape who we become.</p>
+  <a class="info-page-cta" href="./index.html#episodes">Explore the conversations <span aria-hidden="true">→</span></a>
+</section>
+<section class="info-page-content" aria-label="About PED-Talk">
+  <article class="info-page-panel"><h2>Why PED-Talk exists</h2><p>We believe a meaningful conversation can help someone pause, reflect and take a better next step. Our aim is to make learning feel human, accessible and connected to everyday life.</p></article>
+  <article class="info-page-panel"><h2>What we talk about</h2><p>From relationships and family to friendship, faith, youth and personal development, PED-Talk creates room for perspectives that encourage understanding and growth.</p></article>
+  <article class="info-page-panel"><h2>Part of Anagkazo Media</h2><p>PED-Talk is the maiden product of Anagkazo Media House, a Christian broadcasting and media initiative built around stories, learning and the hope of seeing a brighter day.</p></article>
+  <article class="info-page-panel"><h2>Keep growing with us</h2><p>Listen to an episode, explore the PED-Talk Bible or discover the learning experience in the PED-Talk app.</p><a class="info-page-back" href="./app/">Explore the PED-Talk app →</a></article>
+</section>
+<a class="info-page-back" href="./index.html">← Back to the homepage</a>
+</div></main>
+<footer><div class="wrap"><p>© <span id="year"></span> Anagkazo Media. All rights reserved. Built for brighter days.</p></div></footer>
+<script>
+const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.textContent=open?"✕":"☰";menuBtn.setAttribute("aria-expanded",String(open));menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.textContent="☰";menuBtn.setAttribute("aria-expanded","false");}));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
