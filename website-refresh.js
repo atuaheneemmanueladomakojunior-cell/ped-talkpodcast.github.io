@@ -86,12 +86,12 @@
     }
 
     const links = el('div','recent-links');
-    const page = el('a','text-link','Episode page →');
+    const page = el('a','text-link','Episode page');
     page.href = './episode.html?episode=' + encodeURIComponent(String(ep.catalogIndex ?? selected));
     links.append(page);
     const external = spotifyUrl(ep.link);
     if (external) {
-      const spotify = el('a','text-link','Open on Spotify ↗');
+      const spotify = el('a','text-link','Listen on Spotify');
       spotify.href = external; spotify.target = '_blank'; spotify.rel = 'noopener noreferrer';
       links.append(spotify);
     }
