@@ -315,7 +315,7 @@
     a:focus-visible, button:focus-visible, [role="button"]:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(183,213,138,.58); }
     @media (prefers-reduced-motion: reduce) { a, button, [role="button"] { transition: none !important; } a:active, button:active, [role="button"]:active { transform: none; } }
   </style>
-  <link rel="stylesheet" href="./website-refresh.css?v=4">
+  <link rel="stylesheet" href="./website-refresh.css?v=5">
 </head>
 <body>
   <header>
@@ -323,146 +323,68 @@
       <a class="brand" href="#home" aria-label="PED-Talk home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a>
       <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">☰</button>
       <nav id="navLinks" aria-label="Primary navigation">
-        <a href="#featured">Featured</a><a href="#episodes">Episodes</a><a href="./about.html">About</a><a href="./bible.html">Bible</a><a href="./contact.html">Contact</a><a class="nav-listen" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer" aria-label="Listen to PED-Talk on Spotify">Listen <span aria-hidden="true">↗</span></a>
+        <a href="#featured">Featured</a><a href="#episodes">Episodes</a><a href="./about.html">About</a><a href="./bible.html">Bible</a><a href="./contact.html">Contact</a><a class="nav-listen" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer" aria-label="Listen to PED-Talk on Spotify">Listen <span aria-hidden="true"></span></a>
       </nav>
     </div>
   </header>
 
-  <aside class="season-bar" id="seasonBar" aria-label="PED-Talk year-end countdown">
-    <div class="wrap season-inner">
-      <div class="season-message">A brighter year is ahead — countdown to year-end</div>
-      <div class="season-countdown" id="topCountdown" aria-live="polite">
-        <strong data-top-countdown="days">—</strong><span>Days</span><span class="divider">:</span>
-        <strong data-top-countdown="hours">—</strong><span>Hours</span><span class="divider">:</span>
-        <strong data-top-countdown="minutes">—</strong><span>Minutes</span><span class="divider">:</span>
-        <strong data-top-countdown="seconds">—</strong><span>Seconds</span>
-      </div>
-    </div>
-  </aside>
-
-  <main>
+<main>
     <section class="hero" id="home">
       <div class="wrap hero-grid">
-        <div><div class="eyebrow">Anagkazo Media presents</div><h1>Real conversations.<br><em>Brighter days.</em></h1><p class="hero-copy">PED-Talk — Personal Education Daily — is a space for honest conversations about faith, relationships, growth and the everyday choices that shape who we become.</p><div class="actions hero-actions"><a class="button listen-primary" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer"><span class="listen-mark" aria-hidden="true">▶</span><span>Listen to PED-Talk</span><span class="listen-arrow" aria-hidden="true">↗</span></a><a class="button ghost" href="#episodes">Explore episodes <span aria-hidden="true">→</span></a></div><div class="hero-note">New conversations for the journey ahead</div><div class="install-prompt visible" id="installPrompt"><span id="installMessage">Add PED-Talk directly to your phone.</span><button class="button" id="installButton" type="button">Install App</button></div></div>
-        <div class="hero-showcase" id="heroShowcase" aria-label="PED-Talk visual story">
-          <div class="hero-track" id="heroTrack">
-            <article class="hero-slide hero-slide--podcast"><div class="hero-card-top"><span>Podcast & conversation</span><span>01</span></div><div class="hero-card-center"><div class="orb" aria-hidden="true"></div><div class="hero-wave" aria-hidden="true"><i style="--h:19px"></i><i style="--h:37px"></i><i style="--h:25px"></i><i style="--h:51px"></i><i style="--h:31px"></i><i style="--h:43px"></i><i style="--h:22px"></i><i style="--h:49px"></i><i style="--h:29px"></i><i style="--h:39px"></i><i style="--h:19px"></i></div><h2 class="hero-card-title">PED<span>-</span><br>TALK.</h2></div><div class="hero-card-bottom"><span>Personal education daily</span><span>Anagkazo</span></div></article>
-            <article class="hero-slide hero-slide--voice"><div class="hero-story-copy"><div class="hero-story-kicker">02 · Voice of Healing</div><h3>There is power in being heard.</h3><p>Stories, sound and stillness for the moments that need a gentler place to land.</p></div></article>
-            <article class="hero-slide hero-slide--upcoming"><div class="hero-story-copy"><div class="hero-story-kicker">03 · Coming next</div><h3>Upcoming conversations.</h3><div class="hero-upcoming-list" id="heroUpcomingList"><div class="hero-upcoming-item"><strong>SOON</strong><span>New PED-Talk stories are on the way.</span></div></div></div></article>
-            <article class="hero-slide hero-slide--world"><div class="hero-story-copy"><div class="hero-story-kicker">04 · Across every room</div><h3>One sound. A world of brighter days.</h3><p>Wherever you are listening from, you are welcome here.</p></div></article>
+        <div><div class="eyebrow">Anagkazo Media presents</div><h1>Real conversations.<br><em>Brighter days.</em></h1><p class="hero-copy">PED-Talk — Personal Education Daily — is a space for honest conversations about faith, relationships, growth and the everyday choices that shape who we become.</p><div class="actions hero-actions"><a class="button listen-primary" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer"><span class="listen-mark" aria-hidden="true">▶</span><span>Listen to PED-Talk</span><span class="listen-arrow" aria-hidden="true"></span></a><a class="button ghost" href="#episodes">Explore episodes <span aria-hidden="true"></span></a></div><div class="install-prompt visible" id="installPrompt"><span id="installMessage">Add PED-Talk directly to your phone.</span><button class="button" id="installButton" type="button">Install App</button></div></div>
+        <div class="hero-showcase" aria-label="PED-Talk podcast">
+          <div class="hero-track">
+            <article class="hero-slide hero-slide--podcast">
+              <div class="hero-card-top"><span>PED-Talk Podcast</span><span>ANAGKAZO MEDIA</span></div>
+              <div class="hero-card-center"><h2 class="hero-card-title">PED<span>-</span><br>TALK.</h2></div>
+              <div class="hero-card-bottom"><span>Personal Education Daily</span><span>Real conversations</span></div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="announcement" aria-labelledby="announcementTitle">
-      <div class="wrap announcement-grid">
-        <div class="announcement-copy"><div class="eyebrow dark">Latest episode</div><h2 id="announcementTitle">A new conversation is waiting.</h2><p>Keep moving forward with PED-Talk. Explore the latest release, then make space for the next honest conversation.</p></div>
-        <div class="carousel" id="episodeCarousel" aria-label="Latest PED-Talk episodes" tabindex="0">
-          <div class="carousel-track" id="carouselTrack"><div class="carousel-slide"><div class="status">Loading latest episodes...</div></div></div>
-          <div class="carousel-dots" id="carouselDots" aria-label="Choose an episode"></div>
-          <div class="carousel-controls"><button type="button" id="carouselPrev" aria-label="Previous episode">←</button><button type="button" id="carouselNext" aria-label="Next episode">→</button></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section recent" id="featured" aria-labelledby="recentTitle"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow dark">Recent conversations</div><h2 id="recentTitle">One conversation<br>can change a day.</h2></div><a class="text-link dark" href="#episodes">All episodes →</a></div>
+<section class="section recent" id="featured" aria-labelledby="recentTitle"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow dark">Recent conversations</div><h2 id="recentTitle">One conversation<br>can change a day.</h2></div><a class="text-link dark" href="#episodes">All episodes </a></div>
       <div class="recent-grid">
         <div id="featuredEpisode" class="feature"><p class="status">Loading featured episode...</p></div>
         <aside class="upnext" aria-labelledby="upnextTitle"><div class="eyebrow dark" id="upnextTitle">Up next</div><ol class="upnext-list" id="upnextList"><li class="status">Loading…</li></ol></aside>
       </div>
       <div class="stat-strip" id="statStrip" aria-label="PED-Talk at a glance" hidden></div>
     </div></section>
-    <section class="section" id="pillars" aria-labelledby="pillarsTitle"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow dark">Everything in one place</div><h2 id="pillarsTitle">Listen. Read.<br>Grow. Belong.</h2></div><p>PED-Talk is more than episodes. Here is how you can be part of it.</p></div>
-      <div class="pillar-grid">
-        <article class="pillar"><small>01 · Listen</small><h3>The podcast</h3><p>Honest conversations about faith, relationships and growth, ready whenever you are.</p><a href="#featured">Start listening →</a></article>
-        <article class="pillar"><small>02 · Read</small><h3>The Word</h3><p>Read Scripture in the PED-Talk Bible and keep the passages that speak to you.</p><a href="./bible.html">Open the Bible →</a></article>
-        <article class="pillar"><small>03 · Grow</small><h3>The app</h3><p>Install PED-Talk, keep your listening streak alive and pick up right where you left off.</p><a href="./app/">Open the app →</a></article>
-        <article class="pillar"><small>04 · Belong</small><h3>The World</h3><p>Share a word of encouragement with listeners everywhere, and stay anonymous if you prefer.</p><a href="./app/">Enter the World →</a></article>
-      </div>
-    </div></section>
-    <section class="section library" id="episodes"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark">The PED-Talk library</div><h2>Listen. Reflect. Grow.</h2></div><p>Episodes for the real parts of life — from relationships and character to faith, purpose and personal growth.</p></div><div class="library-toolbar" aria-label="Episode filters"><label class="season-select">Season<select id="seasonFilter"><option value="all">All seasons</option></select></label><div class="category-filters" id="categoryFilters" aria-label="Episode categories"></div></div><div id="podcast-episodes" class="episode-grid"><p class="status">Loading episodes...</p></div><p id="updateStatus" class="status" aria-live="polite"></p></div></section>
-    <section class="section healing" id="healing"><div class="wrap healing-grid"><div class="healing-copy"><div class="eyebrow">The heart behind the sound</div><h2>Our sounds are meant to heal.</h2><p>Anagkazo Media recognises the responsibility that comes with being heard. PED-Talk is made to support emotional health, create room for honest reflection and remind our listeners that they do not have to carry every season alone.</p><div class="healing-note">Listen slowly. Feel honestly. Take the next step with hope.</div></div><figure class="healing-art"><img src="https://images.unsplash.com/photo-1788517639621-585753d96e0b?auto=format&fit=crop&fm=jpg&q=85&w=1800" alt="A candid moment of conversation and shared learning in Nairobi, Kenya" loading="lazy"><figcaption class="healing-caption">A story of being heard, held and helped forward.</figcaption></figure></div></section>
-    <section class="section ecosystem" id="ecosystem" aria-labelledby="ecoTitle">
+    <section class="section explore-section" id="explore" aria-labelledby="exploreTitle">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="eyebrow dark">Beyond the podcast</div><h2 id="ecoTitle">A wider space to grow.</h2></div>
-          <p>Explore the other ways Anagkazo Media creates room for stories, learning and encouragement.</p>
+          <div><div class="eyebrow dark">Continue exploring</div><h2 id="exploreTitle">More from PED-Talk.</h2></div>
+          <p>Take your next step with the Bible and the PED-Talk app.</p>
         </div>
-        <div class="eco-grid">
-          <article class="eco-card"><small>Watch</small><h3>Anagkazo Cinema</h3><p>Stories and visual experiences made to inform, inspire and open new perspectives.</p><a href="./about.html">Discover Anagkazo →</a></article>
-          <article class="eco-card"><small>Explore</small><h3>PED-Talk Library</h3><p>Return to meaningful conversations and keep learning at your own pace.</p><a href="#episodes">Explore episodes →</a></article>
-          <article class="eco-card"><small>Listen</small><h3>Voice of Healing</h3><p>Stories, sound and stillness for the moments that need a gentler place to land.</p><a href="#healing">Discover the story →</a></article>
+        <div class="explore-grid">
+          <a class="explore-link" href="./bible.html"><span class="explore-kicker">Read</span><strong>The PED-Talk Bible</strong><span>Explore Scripture and return to passages that matter to you.</span></a>
+          <a class="explore-link" href="./app/"><span class="explore-kicker">Grow</span><strong>The PED-Talk app</strong><span>Keep your listening progress and join the PED-Talk community.</span></a>
         </div>
       </div>
     </section>
+    <section class="section library" id="episodes"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark">The PED-Talk library</div><h2>Listen. Reflect. Grow.</h2></div><p>Episodes for the real parts of life — from relationships and character to faith, purpose and personal growth.</p></div><div class="library-toolbar" aria-label="Episode filters"><label class="season-select">Season<select id="seasonFilter"><option value="all">All seasons</option></select></label><div class="category-filters" id="categoryFilters" aria-label="Episode categories"></div></div><div id="podcast-episodes" class="episode-grid"><p class="status">Loading episodes...</p></div></div></section></main>
 
-  </main>
-
-  <footer><div class="wrap"><div class="footer-row"><a class="brand" href="#home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a><div class="footer-links"><a href="./about.html">About</a><a href="#healing">Healing</a><a href="./bible.html">Bible</a><a href="./contact.html">Contact</a><a href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener">Spotify ↗</a></div></div><p>© <span id="year"></span> Anagkazo Media. All rights reserved. Built for brighter days.</p></div></footer>
-  <div class="dwoop-backdrop" id="dwoopBackdrop" role="dialog" aria-modal="true" aria-labelledby="dwoopTitle" aria-hidden="true"><div class="dwoop-card"><button class="dwoop-close" id="dwoopClose" type="button" aria-label="Close enlarged view">×</button><div class="dwoop-content" id="dwoopContent"></div></div></div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="#home"><img src="./icons/ped-talk-icon-512.png" alt=""><span>PED-Talk<small>BY ANAGKAZO MEDIA</small></span></a>
+        <p class="footer-tagline">Real conversations. Brighter days.</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="./about.html">About</a><a href="./bible.html">Bible</a><a href="./contact.html">Contact</a>
+          <a href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer">Spotify</a>
+        </nav>
+      </div>
+      <div class="footer-legal"><span>© <span id="year"></span> Anagkazo Media. All rights reserved.</span></div>
+    </div>
+  </footer>
+</div>
 
   <script>
     const FEED_URL = "./episodes.json";
-    let carouselIndex = 0;
-    let carouselTimer;
-    let carouselEpisodes = [];
-    let touchStartX = 0;
     const container = document.getElementById("podcast-episodes");
     const featured = document.getElementById("featuredEpisode");
-    const carousel = document.getElementById("episodeCarousel");
-    const carouselTrack = document.getElementById("carouselTrack");
-    const carouselDots = document.getElementById("carouselDots");
-    const heroShowcase = document.getElementById("heroShowcase");
-    const heroTrack = document.getElementById("heroTrack");
-    const dwoopBackdrop = document.getElementById("dwoopBackdrop");
-    const dwoopContent = document.getElementById("dwoopContent");
-    let dwoopSource = null;
-    let dwoopWasLocked = false;
-    let heroIndex = 0; let heroTimer; let heroTouchStartX = 0;
-
-    function updateHeroStory() { heroTrack.style.transform = `translateX(-${heroIndex * 100}%)`; }
-    function goToHeroStory(index) { heroIndex = (index + 4) % 4; updateHeroStory(); startHeroStory(); }
-    function startHeroStory() { clearInterval(heroTimer); if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) heroTimer = setInterval(() => goToHeroStory(heroIndex + 1), 6000); }
-    heroShowcase.addEventListener("mouseenter", () => clearInterval(heroTimer)); heroShowcase.addEventListener("mouseleave", startHeroStory); heroShowcase.addEventListener("focusin", () => clearInterval(heroTimer)); heroShowcase.addEventListener("focusout", startHeroStory);
-    heroShowcase.addEventListener("touchstart", event => { heroTouchStartX = event.changedTouches[0].screenX; clearInterval(heroTimer); }, { passive: true });
-    heroShowcase.addEventListener("touchend", event => { const distance = event.changedTouches[0].screenX - heroTouchStartX; if (Math.abs(distance) > 45) goToHeroStory(heroIndex + (distance < 0 ? 1 : -1)); else startHeroStory(); }, { passive: true });
-    function openDwoop(source) {
-      if (!source) return;
-      dwoopSource = source;
-      const isUpcoming = source.classList.contains("hero-slide--upcoming");
-      const isChristmas = source.classList.contains("christmas-slide");
-      if (isUpcoming) {
-        dwoopContent.innerHTML = '<div class="dwoop-coming"><div><div class="hero-story-kicker">03 · Coming next</div><h2>New conversations are on the way.</h2><p>The next PED-Talk stories are being prepared with care. Stay close for the next honest conversation.</p><div class="dwoop-note">Coming soon · Stay tuned</div></div></div>';
-      } else {
-        const clone = source.cloneNode(true);
-        clone.removeAttribute("id");
-        clone.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
-        dwoopContent.replaceChildren(clone);
-        dwoopContent.classList.toggle("no-scroll", isChristmas);
-      }
-      dwoopBackdrop.classList.add("open");
-      dwoopBackdrop.setAttribute("aria-hidden", "false");
-      dwoopWasLocked = document.body.style.overflow === "hidden";
-      document.body.style.overflow = "hidden";
-      document.getElementById("dwoopClose").focus({ preventScroll: true });
-      clearInterval(heroTimer); clearInterval(carouselTimer);
-    }
-    function closeDwoop() {
-      dwoopBackdrop.classList.remove("open");
-      dwoopBackdrop.setAttribute("aria-hidden", "true");
-      dwoopContent.replaceChildren();
-      document.body.style.overflow = dwoopWasLocked ? "hidden" : "";
-      if (dwoopSource?.closest("#heroShowcase")) startHeroStory(); else startCarousel();
-      dwoopSource = null;
-    }
-    document.getElementById("dwoopClose").addEventListener("click", closeDwoop);
-    dwoopBackdrop.addEventListener("click", event => { if (event.target === dwoopBackdrop) closeDwoop(); });
-    document.addEventListener("keydown", event => { if (event.key === "Escape" && dwoopBackdrop.classList.contains("open")) closeDwoop(); });
-    heroShowcase.addEventListener("click", event => { const slide = event.target.closest(".hero-slide"); if (!slide || event.target.closest(".dwoop-content")) return; openDwoop(slide); });
-    updateHeroStory(); startHeroStory();
 
     function cleanDescription(value) { const el = document.createElement("div"); el.innerHTML = value || ""; return (el.textContent || "").trim(); }
     function makePlayer(episode) { const player = document.createElement("audio"); player.controls = true; player.preload = "none"; player.src = episode.audio; player.setAttribute("aria-label", `Play ${episode.title || "PED-Talk episode"}`); return player; }
@@ -470,69 +392,15 @@
     function episodeNumber(episode, index, total) { const match = String(episode.title || "").match(/S\d+E(\d+)/i); return match ? `EPISODE ${match[1].padStart(2, "0")}` : `EPISODE ${total - index}`; }
 
     function isChristmasSeason() { const now = new Date(); return now >= new Date(now.getFullYear(), 9, 30) && now <= new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999); }
-    function renderCarousel(episodes) {
-      const slides = [];
-      if (isChristmasSeason()) slides.push({ christmas: true });
-      episodes.slice(0, 6).forEach(episode => slides.push({ episode }));
-      carouselEpisodes = slides;
-      if (!slides.length) { carouselTrack.innerHTML = '<div class="carousel-slide"><div class="status">New conversations will appear here soon.</div></div>'; carouselDots.replaceChildren(); return; }
-      carouselTrack.replaceChildren(); carouselDots.replaceChildren();
-      slides.forEach((item, index) => {
-        const slide = document.createElement("article"); slide.className = `carousel-slide${item.christmas ? " christmas-slide" : ""}`; slide.setAttribute("aria-roledescription", "slide"); slide.setAttribute("aria-label", `${index + 1} of ${slides.length}`);
-        if (item.christmas) {
-          const meta = document.createElement("div"); meta.className = "episode-meta"; meta.textContent = "PED-TALK · CHRISTMAS SPECIAL"; slide.appendChild(meta);
-          const title = document.createElement("h3"); title.textContent = "The gift of hope."; slide.appendChild(title);
-          const verse = document.createElement("p"); verse.textContent = '“For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.”'; slide.appendChild(verse);
-          const reference = document.createElement("a"); reference.href = "./bible.html#john-3-16"; reference.textContent = "Read John 3:16 in the PED-Talk Bible →"; slide.appendChild(reference);
-        } else {
-          const episode = item.episode; const meta = document.createElement("div"); meta.className = "episode-meta"; meta.textContent = `PED-TALK · ${episode.season || "Season 1"} · ${episodeNumber(episode, index, episodes.length)}`; slide.appendChild(meta);
-          const title = document.createElement("h3"); title.textContent = episode.title || "Latest PED-Talk episode"; slide.appendChild(title);
-          const description = document.createElement("p"); description.textContent = cleanDescription(episode.description).slice(0, 150); slide.appendChild(description);
-          const link = document.createElement("a"); link.href = `episode.html?episode=${episode.catalogIndex ?? index}`; link.textContent = "View episode →"; slide.appendChild(link);
-        }
-        carouselTrack.appendChild(slide); const dot = document.createElement("button"); dot.type = "button"; dot.setAttribute("aria-label", `Show slide ${index + 1}`); dot.addEventListener("click", () => goToSlide(index)); carouselDots.appendChild(dot);
-      });
-      carouselIndex = 0; updateCarousel(); startCarousel();
-    }
-    function updateCarousel() { carouselTrack.style.transform = `translateX(-${carouselIndex * 100}%)`; [...carouselDots.children].forEach((dot, index) => { dot.classList.toggle("active", index === carouselIndex); dot.setAttribute("aria-current", index === carouselIndex ? "true" : "false"); }); }
-    function goToSlide(index) { if (!carouselEpisodes.length) return; carouselIndex = (index + carouselEpisodes.length) % carouselEpisodes.length; updateCarousel(); startCarousel(); }
-    function startCarousel() { clearInterval(carouselTimer); if (carouselEpisodes.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) carouselTimer = setInterval(() => goToSlide(carouselIndex + 1), 5500); }
-    document.getElementById("carouselPrev").addEventListener("click", () => goToSlide(carouselIndex - 1));
-    document.getElementById("carouselNext").addEventListener("click", () => goToSlide(carouselIndex + 1));
-    carousel.addEventListener("mouseenter", () => clearInterval(carouselTimer)); carousel.addEventListener("mouseleave", startCarousel); carousel.addEventListener("focusin", () => clearInterval(carouselTimer)); carousel.addEventListener("focusout", startCarousel);
-    carousel.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].screenX; clearInterval(carouselTimer); }, { passive: true });
-    carousel.addEventListener("touchend", event => { const distance = event.changedTouches[0].screenX - touchStartX; if (Math.abs(distance) > 45) goToSlide(carouselIndex + (distance < 0 ? 1 : -1)); else startCarousel(); }, { passive: true });
-    carousel.addEventListener("keydown", event => { if (event.key === "ArrowLeft") goToSlide(carouselIndex - 1); if (event.key === "ArrowRight") goToSlide(carouselIndex + 1); });
-    carousel.addEventListener("click", event => { const slide = event.target.closest(".carousel-slide"); if (!slide) return; event.preventDefault(); openDwoop(slide); });
-
-    function updateCountdown() {
-      const now = new Date();
-      const activation = new Date(now.getFullYear(), 9, 30, 0, 0, 0, 0);
-      const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59, 999);
-      const active = now >= activation && now <= end;
-      document.getElementById("seasonBar").classList.toggle("visible", active);
-      if (!active) return;
-      const distance = Math.max(0, end - now);
-      const values = { days: Math.floor(distance / 86400000), hours: Math.floor(distance / 3600000) % 24, minutes: Math.floor(distance / 60000) % 60, seconds: Math.floor(distance / 1000) % 60 };
-      Object.entries(values).forEach(([unit, value]) => { const node = document.querySelector(`[data-top-countdown="${unit}"]`); if (node) node.textContent = String(value).padStart(2, "0"); });
-    }
-
     let allEpisodes = []; let activeCategory = "all";
     function renderLibraryFilters(episodes) {
       const seasonFilter = document.getElementById("seasonFilter"); const seasons = [...new Set(episodes.map(e => e.season || "Season 1"))]; seasonFilter.innerHTML = '<option value="all">All seasons</option>' + seasons.map(season => `<option value="${season}">${season}</option>`).join("");
       const categories = [...new Set(episodes.flatMap(e => e.categories || []))].sort(); const filters = document.getElementById("categoryFilters"); filters.innerHTML = ['All', ...categories].map(category => `<button class="category-filter${category === "All" ? " active" : ""}" type="button" data-category="${category === "All" ? "all" : category}">${category}</button>`).join(""); filters.querySelectorAll("button").forEach(button => button.addEventListener("click", () => { activeCategory = button.dataset.category; filters.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button)); applyEpisodeFilters(); })); seasonFilter.addEventListener("change", applyEpisodeFilters);
     }
     function applyEpisodeFilters() { const season = document.getElementById("seasonFilter").value; const filtered = allEpisodes.filter(episode => (season === "all" || (episode.season || "Season 1") === season) && (activeCategory === "all" || (episode.categories || []).includes(activeCategory))); displayEpisodes(filtered); }
-    function renderHeroUpcoming(episodes) { const list = document.getElementById("heroUpcomingList"); if (!list || !episodes.length) return; list.replaceChildren(); episodes.slice(0, 3).forEach((episode, index) => { const item = document.createElement("div"); item.className = "hero-upcoming-item"; const number = document.createElement("strong"); number.textContent = episode.title?.match(/S\d+E\d+/i)?.[0] || `NEXT ${index + 1}`; const title = document.createElement("span"); title.textContent = episode.title || "PED-Talk conversation"; item.append(number, title); list.appendChild(item); }); }
-    function displayEpisodes(episodes) {
-      container.replaceChildren(); if (!episodes.length) { container.innerHTML = '<p class="status">No episodes match this season and category yet.</p>'; return; }
-      episodes.forEach((episode, index) => { const card = document.createElement("article"); card.className = "episode"; if (episode.image) card.appendChild(makeArtwork(episode)); const label = document.createElement("div"); label.className = "episode-meta"; label.textContent = `PED-TALK · ${episode.season || "Season 1"} · ${episodeNumber(episode, index, episodes.length)}`; card.appendChild(label); const title = document.createElement("h3"); title.textContent = episode.title || "PED-Talk Episode"; card.appendChild(title); const description = document.createElement("p"); description.textContent = cleanDescription(episode.description).slice(0, 220); card.appendChild(description); if (episode.categories?.length) { const tags = document.createElement("div"); tags.className = "episode-tags"; episode.categories.forEach(category => { const tag = document.createElement("span"); tag.className = "episode-tag"; tag.textContent = category; tags.appendChild(tag); }); card.appendChild(tags); } if (episode.audio) card.appendChild(makePlayer(episode)); if (episode.link) { const link = document.createElement("a"); link.className = "text-link"; link.href = `episode.html?episode=${episode.catalogIndex ?? index}`; link.textContent = "Read episode page →"; card.appendChild(link); } container.appendChild(card); });
-      const first = allEpisodes[0]; featured.replaceChildren(); const artwork = document.createElement("div"); artwork.className = "feature-art"; const artworkLabel = document.createElement("div"); artworkLabel.className = "feature-art-label"; artworkLabel.innerHTML = `<span>Latest release</span><span>${episodeNumber(first, 0, allEpisodes.length)}</span>`; artwork.appendChild(artworkLabel); if (first.image) artwork.appendChild(makeArtwork(first, "feature-art-image")); featured.appendChild(artwork);
-      const details = document.createElement("div"); details.className = "feature-info"; const tag = document.createElement("div"); tag.className = "eyebrow"; tag.textContent = `${first.season || "Season 1"} · ${first.categories?.join(" · ") || "PED-Talk"}`; details.appendChild(tag); const title = document.createElement("h3"); title.textContent = first.title || "Latest PED-Talk Episode"; details.appendChild(title); const description = document.createElement("p"); description.textContent = cleanDescription(first.description); details.appendChild(description); if (first.audio) details.appendChild(makePlayer(first)); if (first.link) { const link = document.createElement("a"); link.className = "text-link"; link.href = first.link; link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open episode on Spotify ↗"; details.appendChild(link); } featured.appendChild(details);
-    }
-    async function loadEpisodes() { try { const response = await fetch(`${FEED_URL}?v=${Date.now()}`); if (!response.ok) throw new Error("Catalogue unavailable"); const data = await response.json(); allEpisodes = (data.episodes || []).map((episode, index) => ({ ...episode, catalogIndex: index })); renderHeroUpcoming(allEpisodes); renderLibraryFilters(allEpisodes); displayEpisodes(allEpisodes); renderCarousel(allEpisodes); document.getElementById("updateStatus").textContent = `Episode catalogue connected · Updated ${new Date(data.updated).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}`; } catch (error) { container.textContent = "We couldn't load episodes right now. Please try again later."; featured.textContent = "Featured episode unavailable."; console.error(error); } }
+    async function loadEpisodes() { try { const response = await fetch(`${FEED_URL}?v=${Date.now()}`); if (!response.ok) throw new Error("Catalogue unavailable"); const data = await response.json(); allEpisodes = (data.episodes || []).map((episode, index) => ({ ...episode, catalogIndex: index })); renderLibraryFilters(allEpisodes); displayEpisodes(allEpisodes); } catch (error) { container.textContent = "We couldn't load episodes right now. Please try again later."; featured.textContent = "Featured episode unavailable."; console.error(error); } }
     const menuBtn = document.getElementById("menuBtn"); const navLinks = document.getElementById("navLinks"); menuBtn.addEventListener("click", () => { const isOpen = navLinks.classList.toggle("open"); menuBtn.textContent = isOpen ? "✕" : "☰"; menuBtn.setAttribute("aria-expanded", String(isOpen)); menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu"); }); navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => { navLinks.classList.remove("open"); menuBtn.textContent = "☰"; menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu"); }));
-    document.getElementById("year").textContent = new Date().getFullYear(); updateCountdown(); setInterval(updateCountdown, 1000); loadEpisodes();
+    document.getElementById("year").textContent = new Date().getFullYear(); loadEpisodes();
   </script>
 
   <script>
@@ -558,7 +426,7 @@
         return;
       }
       if (!deferredInstallPrompt) {
-        if (installMessage) installMessage.textContent = "Installation is not available yet. Open this website in Chrome, ensure you are online, and try again shortly. You can also use Chrome’s menu → Install app.";
+        if (installMessage) installMessage.textContent = "Installation is not available yet. Open this website in Chrome, ensure you are online, and try again shortly. You can also use Chrome’s menu  Install app.";
         return;
       }
       const promptEvent = deferredInstallPrompt;
@@ -580,6 +448,6 @@
     });
   </script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.error("Service worker registration failed:", error)));</script>
-  <script src="./website-refresh.js?v=1" defer></script>
+  <script src="./website-refresh.js?v=2" defer></script>
 </body>
 </html>
