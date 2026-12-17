@@ -319,3 +319,30 @@ nav a:not(.nav-listen):hover,nav a:not(.nav-listen):focus-visible{color:#286b48}
 .topic-card span{color:#68766d;font-size:12px;line-height:1.5}
 @media(max-width:850px){.discover-track{grid-template-columns:repeat(2,minmax(0,1fr))}.subscription-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.discover-track{grid-template-columns:1fr}.discover-art{height:190px}.topic-cards{grid-template-columns:1fr}.healing-art img{min-height:230px}}
+
+
+/* Restore the opening four-scene moving visual carousel. */
+.hero-showcase{min-height:420px!important;overflow:hidden!important;transform:none!important}
+.hero-track{display:flex!important;width:100%!important;height:100%!important;min-height:420px!important;transition:transform .8s cubic-bezier(.2,.75,.25,1)!important;transform:translateX(0)}
+.hero-slide{position:relative!important;flex:0 0 100%!important;width:100%!important;min-height:420px!important;overflow:hidden!important;cursor:default!important;filter:none!important;transform:none!important}
+.hero-slide--podcast{display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:30px!important;background:linear-gradient(180deg,rgba(3,14,9,.08),rgba(3,14,9,.62)),url("./assets/voice-of-healing.jpg") center/cover no-repeat!important}
+.hero-slide--podcast::before{inset:0!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:0!important}
+.hero-slide--podcast .hero-card-center{position:relative;z-index:3;display:flex;min-height:285px;flex-direction:column;align-items:center;justify-content:center}
+.hero-slide--podcast .hero-card-title{font-size:clamp(64px,8vw,100px)!important;letter-spacing:-.08em!important;text-shadow:0 4px 28px rgba(0,0,0,.25)}
+.hero-slide--podcast .hero-card-top,.hero-slide--podcast .hero-card-bottom{position:relative;z-index:3;display:flex;justify-content:space-between;color:#fff;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero-slide--voice{background:#071a2a url("./assets/voice-of-healing.jpg") center/cover no-repeat!important}
+.hero-slide--voice::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,19,30,.9),rgba(5,19,30,.52) 52%,rgba(5,19,30,.08))}
+.hero-slide--upcoming{padding:33px;background:#17120f url("./assets/up-next-template.jpg") center/cover no-repeat!important}
+.hero-slide--upcoming::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,8,.84),rgba(12,10,8,.24) 75%)}
+.hero-slide--world{display:grid;place-items:center;background:#061329 url("./assets/across-every-room-blue.jpg") center/cover no-repeat!important}
+.hero-slide--world::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,12,31,.05),rgba(3,12,31,.82))}
+.hero-story-copy{position:absolute;z-index:3;left:32px;right:28px;bottom:32px}
+.hero-story-kicker{color:#c5e58b;font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+.hero-story-copy h3{max-width:360px;margin:9px 0 8px;color:#fff;font-size:clamp(31px,4vw,49px);line-height:.96;letter-spacing:-.06em}
+.hero-story-copy p{max-width:380px;margin:0;color:#e0e9e3;font-size:13px}
+.hero-upcoming-list{display:grid;gap:9px;margin-top:17px;max-width:390px}
+.hero-upcoming-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:rgba(255,255,255,.08);color:#f0f5f1;font-size:12px}
+.hero-upcoming-item strong{color:#c5e58b;font-size:10px;letter-spacing:.08em}
+@media(max-width:850px){.hero-showcase,.hero-track,.hero-slide{min-height:360px!important}}
+@media(max-width:600px){.hero-showcase,.hero-track,.hero-slide{min-height:320px!important}.hero-slide--podcast .hero-card-center{min-height:210px}.hero-story-copy{left:22px;right:20px;bottom:24px}}
+@media(prefers-reduced-motion:reduce){.hero-track{transition:none!important}}
