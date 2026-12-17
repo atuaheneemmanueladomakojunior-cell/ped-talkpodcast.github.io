@@ -332,12 +332,25 @@
     <section class="hero" id="home">
       <div class="wrap hero-grid">
         <div><div class="eyebrow">Anagkazo Media presents</div><h1>Real conversations.<br><em>Brighter days.</em></h1><p class="hero-copy">PED-Talk — Personal Education Daily — is a space for honest conversations about faith, relationships, growth and the everyday choices that shape who we become.</p><div class="actions hero-actions"><a class="button listen-primary" href="https://open.spotify.com/show/4HGHM4uZb0YqzZa4VoTEIP" target="_blank" rel="noopener noreferrer"><span class="listen-mark" aria-hidden="true">▶</span><span>Listen to PED-Talk</span><span class="listen-arrow" aria-hidden="true"></span></a><a class="button ghost" href="#episodes">Explore episodes </a></div><div class="install-prompt visible" id="installPrompt"><span id="installMessage">Add PED-Talk directly to your phone.</span><button class="button" id="installButton" type="button">Install App</button></div></div>
-        <div class="hero-showcase" aria-label="PED-Talk podcast">
-          <div class="hero-track">
+        <div class="hero-showcase" id="heroShowcase" aria-label="PED-Talk visual stories">
+          <div class="hero-track" id="heroTrack">
             <article class="hero-slide hero-slide--podcast">
               <div class="hero-card-top"><span>PED-Talk Podcast</span><span>ANAGKAZO MEDIA</span></div>
-              <div class="hero-card-center"><h2 class="hero-card-title">PED<span>-</span><br>TALK.</h2></div>
+              <div class="hero-card-center">
+                <div class="orb" aria-hidden="true"></div>
+                <div class="hero-wave" aria-hidden="true"><i style="--h:19px"></i><i style="--h:37px"></i><i style="--h:25px"></i><i style="--h:51px"></i><i style="--h:31px"></i><i style="--h:43px"></i><i style="--h:22px"></i><i style="--h:49px"></i><i style="--h:29px"></i><i style="--h:39px"></i><i style="--h:19px"></i></div>
+                <h2 class="hero-card-title">PED<span>-</span><br>TALK.</h2>
+              </div>
               <div class="hero-card-bottom"><span>Personal Education Daily</span><span>Real conversations</span></div>
+            </article>
+            <article class="hero-slide hero-slide--voice">
+              <div class="hero-story-copy"><div class="hero-story-kicker">02 · Voice of Healing</div><h3>There is power in being heard.</h3><p>Stories, sound and stillness for the moments that need a gentler place to land.</p></div>
+            </article>
+            <article class="hero-slide hero-slide--upcoming">
+              <div class="hero-story-copy"><div class="hero-story-kicker">03 · Coming next</div><h3>Upcoming conversations.</h3><div class="hero-upcoming-list"><div class="hero-upcoming-item"><strong>SOON</strong><span>New PED-Talk stories are being prepared.</span></div></div></div>
+            </article>
+            <article class="hero-slide hero-slide--world">
+              <div class="hero-story-copy"><div class="hero-story-kicker">04 · Across every room</div><h3>One sound. A world of brighter days.</h3><p>Wherever you are listening from, you are welcome here.</p></div>
             </article>
           </div>
         </div>
@@ -482,6 +495,41 @@
     });
   </script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.error("Service worker registration failed:", error)));</script>
+  <script>
+    // Opening visual carousel: auto-advances, pauses while hovered/focused, and supports touch swipes.
+    (() => {
+      const showcase = document.getElementById("heroShowcase");
+      const track = document.getElementById("heroTrack");
+      if (!showcase || !track) return;
+      const slides = Array.from(track.querySelectorAll(".hero-slide"));
+      if (slides.length < 2) return;
+      let index = 0;
+      let timer = null;
+      let startX = 0;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const render = () => { track.style.transform = `translateX(-${index * 100}%)`; };
+      const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
+      const start = () => {
+        stop();
+        if (reducedMotion.matches || document.hidden) return;
+        timer = window.setInterval(() => { index = (index + 1) % slides.length; render(); }, 6000);
+      };
+      const move = direction => { index = (index + direction + slides.length) % slides.length; render(); start(); };
+      showcase.addEventListener("mouseenter", stop);
+      showcase.addEventListener("mouseleave", start);
+      showcase.addEventListener("focusin", stop);
+      showcase.addEventListener("focusout", start);
+      showcase.addEventListener("touchstart", event => { startX = event.changedTouches[0].screenX; stop(); }, { passive: true });
+      showcase.addEventListener("touchend", event => {
+        const distance = event.changedTouches[0].screenX - startX;
+        if (Math.abs(distance) > 45) move(distance < 0 ? 1 : -1); else start();
+      }, { passive: true });
+      document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+      reducedMotion.addEventListener?.("change", start);
+      render();
+      start();
+    })();
+  </script>
   <script src="./website-refresh.js?v=2" defer></script>
 </body>
 </html>
